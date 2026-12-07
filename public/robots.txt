@@ -18,10 +18,9 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-Disallow: /login
-Disallow: /register
-Disallow: /profile/
-Disallow: /messages/
+# 2026-12-07：/login /register /profile/ /messages/ 已由 next.config.mjs 下发
+# X-Robots-Tag: noindex, nofollow。这里若再 Disallow，Google 读不到 noindex，
+# Search Console 会报「已被 robots.txt 屏蔽」——故改为允许抓取、靠 noindex 排除收录。
 Disallow: /auth/
 
 # 禁止特定爬虫（已知垃圾爬虫）
