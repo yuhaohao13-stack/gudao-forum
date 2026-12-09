@@ -5,7 +5,9 @@ import { BRAND_BY_KEY, TECH_FAULTS } from '@/lib/techBrands'
 import { ChevronLeft } from 'lucide-react'
 
 // 服务端渲染（SSR）：故障分类与篇数直接进 HTML
-export const dynamic = 'force-dynamic'
+// 2026-12-09：改 ISR（300s），品牌页无用户态，按路径缓存即可
+export const dynamic = 'force-static'
+export const revalidate = 300
 
 const TECH_SLUG = 'tech'
 

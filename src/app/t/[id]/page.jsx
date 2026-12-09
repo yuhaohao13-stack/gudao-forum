@@ -9,7 +9,10 @@ import ThreadDetail from './_detail'
 // - 其他板块：全文公开服务端直出
 // - 钻石会员 / 公开板块：完整正文 + 全部回复服务端直出，客户端只做交互（回复/点赞/收藏/浏览量）
 
-export const dynamic = 'force-dynamic'
+// 2026-12-09：改 ISR（60s）。原来 force-dynamic 导致每个爬虫请求都跑函数，
+// 30 天 11.4 万次调用、22 GB·h，大部分是搜索引擎重复抓 1,529 个帖子页。
+export const dynamic = 'force-static'
+export const revalidate = 60
 
 const PREVIEW_LEN = 150
 
