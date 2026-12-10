@@ -60,6 +60,8 @@ export default function AiToolsPage() {
 
   return (
     <div className="max-w-4xl mx-auto py-4 sm:py-6 px-3 sm:px-4 space-y-5">
+      {/* 2026-12-10 补 canonical（GSC 报缺规范网页） */}
+      <link rel="canonical" href="https://www.gudaoforum.com/ai-tools" />
       {/* 标题 */}
       <div className="text-center">
         <h1 className="text-lg sm:text-xl font-bold text-[#1a1a1a]">🤖 AI 智能工具箱</h1>

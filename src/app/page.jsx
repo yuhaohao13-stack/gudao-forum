@@ -82,6 +82,8 @@ export default function Home() {
 
   return (
     <div className="space-y-5 sm:space-y-6">
+      {/* 2026-12-10 GSC「重复网页，用户未选定规范网页」修复：首页缺 canonical */}
+      <link rel="canonical" href="https://www.gudaoforum.com/" />
       {/* ===== 站点头部（一排） ===== */}
       <div className="flex items-center justify-between gap-4 py-3 sm:py-4 flex-wrap anim-fade-in">
         <div className="flex items-center gap-3 sm:gap-5 text-sm flex-wrap">
