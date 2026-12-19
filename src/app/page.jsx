@@ -40,7 +40,7 @@ const GAMES = [
 ]
 
 export default function Home() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const { user, profile } = useAuth()
   const [categories, setCategories] = useState([])
   const [announcements, setAnnouncements] = useState([])
@@ -112,7 +112,17 @@ export default function Home() {
             <div style={{ display: 'inline-block', whiteSpace: 'nowrap', animation: 'marqueeDonation 30s linear infinite' }}>
               {Array(3).fill(0).map((_, i) => (
                 <span key={i} className="inline-flex items-center gap-2 text-[12px] text-[#888] mx-4">
-                  {t('home.service_text')}
+                  {(() => {
+                    const text = t('home.service_text')
+                    const label = lang === 'zh' ? '联系我们' : 'Contact Us'
+                    const i = text.indexOf(label)
+                    if (i < 0) return text
+                    return (<>
+                      {text.slice(0, i)}
+                      <a href="#" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event('open-contact-modal')) }} className="text-blue-600 underline cursor-pointer hover:text-blue-700">{label}</a>
+                      {text.slice(i + label.length)}
+                    </>)
+                  })()}
                 </span>
               ))}
             </div>

@@ -10,6 +10,11 @@ const EMAIL_GMAIL = 'yuhaohao13@gmail.com'
 
 export default function FloatingButtons() {
   const [showContact, setShowContact] = useState(false)
+  useEffect(() => {
+    const openHandler = () => setShowContact(true)
+    window.addEventListener('open-contact-modal', openHandler)
+    return () => window.removeEventListener('open-contact-modal', openHandler)
+  }, [])
   const [copied, setCopied] = useState('')
 
   // 微信：复制+显示已复制（不弹窗）
