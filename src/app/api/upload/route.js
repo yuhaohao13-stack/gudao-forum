@@ -12,7 +12,7 @@ const MAX_SIZE = 5 * 1024 * 1024
 // 论坛图片本地上传：写入服务器 /var/www/uploads/forum/...，由 nginx /uploads/ 直接提供
 export async function POST(request) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ success: false, message: '请先登录' }, { status: 401 })
 
