@@ -31,26 +31,12 @@ export default function UnreadBadge({ className = '' }) {
 
     fetchCount()
 
-    // 实时更新 - 用 try-catch 避免崩溃
-    try {
-      sub = supabase
-        .channel('unread_count')
-        .on('postgres_changes',
-          { event: 'INSERT', schema: 'public', table: 'private_messages', filter: `receiver_id=eq.${user.id}` },
-          fetchCount
-        )
-        .on('postgres_changes',
-          { event: 'UPDATE', schema: 'public', table: 'private_messages', filter: `receiver_id=eq.${user.id}` },
-          fetchCount
-        )
-        .subscribe()
-    } catch (e) {
-      console.log('UnreadBadge: realtime unavailable')
-    }
+    // 轮询未读数（自建后端无 Realtime，每 15 秒刷新一次）
+    const interval = setInterval(fetchCount, 15000)
 
     return () => {
       cancelled = true
-      if (sub) supabase.removeChannel(sub)
+      clearInterval(interval)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id])

@@ -65,23 +65,33 @@ export default function PrivateChatPage() {
     if (data) { setMessages(data); setTimeout(scrollToBottom, 100) }
   }
 
-  // 实时消息
+  // 轮询新私信（自建后端无 Realtime，每 4 秒拉一次最新 20 条按 id 去重）
   useEffect(() => {
     if (!user || !otherUserId) return
-    const sub = supabase
-      .channel(`pm_${user.id}_${otherUserId}`)
-      .on('postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'private_messages', filter: `sender_id=in.(${user.id},${otherUserId})` },
-        async (payload) => {
-          if (payload.new.sender_id === user.id || payload.new.sender_id === otherUserId) {
-            // 去重：避免自己发送时重复
-            setMessages(prev => prev.some(m => m.id === payload.new.id) ? prev : [...prev, payload.new])
-            scrollToBottom()
-          }
-        }
-      )
-      .subscribe()
-    return () => supabase.removeChannel(sub)
+    let stopped = false
+    const poll = async () => {
+      if (stopped) return
+      try {
+        const { data } = await supabase
+          .from('private_messages')
+          .select('*')
+          .or(`and(sender_id.eq.${user.id},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${user.id})`)
+          .order('created_at', { ascending: false })
+          .limit(20)
+        if (stopped || !data || data.length === 0) return
+        setMessages(prev => {
+          const known = new Set(prev.map(m => m.id))
+          const fresh = data.filter(m => !known.has(m.id))
+          if (fresh.length === 0) return prev
+          setTimeout(scrollToBottom, 50)
+          return [...prev, ...fresh].sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+        })
+      } catch (e) {
+        // 轮询失败静默
+      }
+    }
+    const interval = setInterval(poll, 4000)
+    return () => { stopped = true; clearInterval(interval) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, otherUserId])
 

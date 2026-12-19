@@ -117,30 +117,45 @@ export default function ChatRoomPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug])
 
-  // 实时订阅新消息
+  // 轮询新消息（自建后端无 Realtime，每 3 秒拉最新 20 条按 id 去重）
   useEffect(() => {
     if (!room?.id) return
 
-    const subscription = supabase
-      .channel(`chat_room_${room.id}`)
-      .on('postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: `room_id=eq.${room.id}` },
-        async (payload) => {
-          // 查询新消息的用户资料（如有需要）
-          await fetchUserProfiles([payload.new.user_id])
-
-          setMessages(prev => [...prev, payload.new])
+    let stopped = false
+    const poll = async () => {
+      if (stopped) return
+      try {
+        const { data } = await supabase
+          .from('chat_messages')
+          .select('*')
+          .eq('room_id', room.id)
+          .order('created_at', { ascending: false })
+          .limit(20)
+        if (stopped || !data || data.length === 0) return
+        const freshIds = []
+        setMessages(prev => {
+          const known = new Set(prev.map(m => m.id))
+          const fresh = data.filter(m => !known.has(m.id))
+          if (fresh.length === 0) return prev
+          for (const m of fresh) freshIds.push(m.user_id)
+          return [...prev, ...fresh].sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+        })
+        if (freshIds.length) {
+          await fetchUserProfiles([...new Set(freshIds)])
           const container = messagesContainerRef.current
           if (container) {
-            const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 100
+            const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 150
             if (isNearBottom) scrollToBottom(true)
           }
         }
-      )
-      .subscribe()
-
+      } catch (e) {
+        // 轮询失败静默
+      }
+    }
+    const interval = setInterval(poll, 3000)
     return () => {
-      supabase.removeChannel(subscription)
+      stopped = true
+      clearInterval(interval)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room?.id, fetchUserProfiles])
