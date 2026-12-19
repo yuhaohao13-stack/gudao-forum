@@ -95,13 +95,10 @@ export default function PrivateChatPage() {
     // 上传图片
     let uploadedUrls = []
     for (const f of images) {
-      const ext = f.name.split('.').pop()
-      const path = `pm/${user.id}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`
-      const { error: ue } = await supabase.storage.from('forum-images').upload(path, f)
-      if (!ue) {
-        const { data: { publicUrl } } = supabase.storage.from('forum-images').getPublicUrl(path)
-        uploadedUrls.push(publicUrl)
-      }
+      const fd = new FormData(); fd.append('file', f); fd.append('scope', 'pm')
+      const res = await fetch('/api/upload', { method: 'POST', body: fd })
+      const j = await res.json()
+      if (res.ok && j.success) uploadedUrls.push(j.url)
     }
     setImages([]); setPreviews([])
 

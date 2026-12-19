@@ -51,10 +51,11 @@ export default function NewThreadPage() {
     try {
       const urls = []
       for (const f of images) {
-        const ext = f.name.split('.').pop(); const path = `${user.id}/${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`
-        const { error: ue } = await supabase.storage.from(IMAGE_CONFIG.bucket).upload(path, f)
-        if (ue) throw new Error(`图片上传失败: ${ue.message}`)
-        urls.push(supabase.storage.from(IMAGE_CONFIG.bucket).getPublicUrl(path).data.publicUrl)
+        const fd = new FormData(); fd.append('file', f); fd.append('scope', 'threads')
+        const res = await fetch('/api/upload', { method: 'POST', body: fd })
+        const j = await res.json()
+        if (!res.ok || !j.success) throw new Error(`图片上传失败: ${j.message || '请稍后再试'}`)
+        urls.push(j.url)
       }
       const { data, error: err } = await supabase.from('threads').insert({
         title: title.trim(), content: content.trim(), category_id: category, author_id: user.id, images: urls.length ? urls : null,
