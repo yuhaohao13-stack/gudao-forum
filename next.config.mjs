@@ -20,7 +20,7 @@ const nextConfig = {
           // XSS 过滤（老旧浏览器兼容）
           { key: 'X-XSS-Protection', value: '1; mode=block' },
 
-          // 防盗链：仅允许本站和 supabase 图片域名引用
+          // 防盗链：仅允许本站图片域名引用
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
 
           // 权限控制：禁用不必要的浏览器 API
@@ -32,15 +32,15 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              // 脚本：允许自身、next.js 内联 hash 和 supabase
+              // 脚本：允许自身、next.js 内联 hash
               "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
               // 样式：允许自身和内联（tailwind 需要内联）
               "style-src 'self' 'unsafe-inline'",
-              // 图片：允许自身、supabase storage、picsum、data:、blob:
+              // 图片：允许自身、picsum、data:、blob:
               "img-src 'self' data: blob: https://picsum.photos",
               // 字体：允许自身
               "font-src 'self' data:",
-              // 连接：允许自身、supabase、websocket
+              // 连接：允许自身
               "connect-src 'self'",
               // 框架：不允许被嵌入
               "frame-ancestors 'none'",
@@ -89,7 +89,7 @@ const nextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://picsum.photos https://tile.openstreetmap.org; font-src 'self' data:; connect-src 'self'; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; form-action 'self'; media-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://picsum.photos https://tile.openstreetmap.org; font-src 'self' data:; connect-src 'self'; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; form-action 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
           },
         ],
       },
