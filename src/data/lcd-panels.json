@@ -1,11 +1,13 @@
 {
   "meta": {
     "name": "笔记本液晶面板通用检索库",
-    "version": "1.5",
-    "updated": "2026-11-20",
+    "version": "1.6",
+    "updated": "2026-12-20",
     "rule": "通用判据 = 尺寸 + 分辨率 + 接口(eDP/LVDS) + 针脚数 + 厚度/耳朵位。同规格即可互换,与品牌无关。",
     "caveat": "参数以厂家 datasheet / 实物丝印为准;换屏前务必核对实机屏线针脚数、针脚朝向、固定耳位。",
     "changelog": [
+      "2026-12-20 月度巡检：新增 26 个系列——补齐 16寸 2.5K 40pin 的友达/华星/LG 交叉型号：AUO B160QAN02.Q 165Hz / .P 120Hz / .2 240Hz / .Z 240Hz / .6 MiniLED 240Hz / .K MiniLED 165Hz HDR1000、B160QAN03.Z/L；BOE NE160QDM-NY3 165Hz / NZ3 240Hz / NZ7 240Hz / NYG 120Hz / NYL 180Hz / NZL 300Hz / NM9 MiniLED 300Hz / NM4、NM7 MiniLED 240Hz；华星 CSOT MNG007DA1-1 / DA1-6 165Hz、MNG007DA2-1 240Hz（新增液晶前缀 MNG→CSOT）；群创 N160GME-GQC 240Hz；LG Gram 16 用 LP160WQ1-SPA1/SPB1/SPB2；新分辨率 **16寸 3840x2400 4K+**（BOE NE160QAM-N62 60Hz 800nit、AUO B160ZAN01.U MiniLED）；新增 19 条机型映射（Legion 5 Pro 16ARH7H / Slim 5 16ARP9、ThinkPad P1 Gen5/P16s/T16、Predator Helios 16、Alienware m16 R1、Dell G16 7630、LG Gram 16、MSI Stealth 16 AI Studio、HP 星Book Pro 16 2026、无畏 16SE 2026、神舟 T10 Pro/T8 Pro、机械师曙光16S、来酷战7000P、七彩虹隐星P16 Pro、荣耀Win H7）；新增 4 个规格组（180Hz / 300Hz / MiniLED 240Hz / 4K+）。来源 laptopmedia / lpscreen / ReplaceDirect / EEchain / twscreen / blisscomputers / eBay + IT之家 2026 机型规格。",
+      "2026-12-20 月度巡检：新增 26 个系列——补齐 16寸 2.5K 40pin 的友达/华星/LG 交叉型号：AUO B160QAN02.Q 165Hz / .P 120Hz / .2 240Hz / .Z 240Hz / .6 MiniLED 240Hz / .K MiniLED 165Hz HDR1000、B160QAN03.Z/L；BOE NE160QDM-NY3 165Hz / NZ3 240Hz / NZ7 240Hz / NYG 120Hz / NYL 180Hz / NZL 300Hz / NM9 MiniLED 300Hz / NM4、NM7 MiniLED 240Hz；华星 CSOT MNG007DA1-1 / DA1-6 165Hz、MNG007DA2-1 240Hz（新增液晶前缀 MNG→CSOT）；群创 N160GME-GQC 240Hz；LG Gram 16 用 LP160WQ1-SPA1/SPB1/SPB2；新分辨率 **16寸 3840x2400 4K+**（BOE NE160QAM-N62 60Hz 800nit、AUO B160ZAN01.U MiniLED）；新增 19 条机型映射（Legion 5 Pro 16ARH7H / Slim 5 16ARP9、ThinkPad P1 Gen5/P16s/T16、Predator Helios 16、Alienware m16 R1、Dell G16 7630、LG Gram 16、MSI Stealth 16 AI Studio、HP 星Book Pro 16 2026、无畏 16SE 2026、神舟 T10 Pro/T8 Pro、机械师曙光16S、来酷战7000P、七彩虹隐星P16 Pro、荣耀Win H7）；新增 4 个规格组（180Hz / 300Hz / MiniLED 240Hz / 4K+）。来源 laptopmedia / lpscreen / ReplaceDirect / EEchain / twscreen / blisscomputers / eBay + IT之家 2026 机型规格。",
       "2026-11-20 月度巡检：新增 26 个系列——16寸 2.5K 多刷新率族（NE160QDM-NY1 165Hz/NY2 120Hz/NY6/NYB 165Hz/NYH 240Hz/NZA/NZB/NZ4 240Hz/NX1 144Hz/NM6 165Hz/NM8 MiniLED 240Hz/N41 120Hz/N62）、14寸 2.5K 族（NE140QDM-NX1 120Hz/NX4 144Hz/NX5/NZ2/NZA/N81 46pin/N82、NV140QDM-NF1）、新尺寸 **14.5寸 2.5K**（B145QAN01.H 90Hz / B145QAN01.J 120Hz / N145GCG-GT1 60Hz / LP145WQ1-SPB1）、新尺寸 **15.3寸**（NE153WU0-M60 触摸）；修正 NE160QDM-NZ1 刷新率 165Hz→240Hz；新增 13 条机型映射（Legion 5 Pro/7、Zephyrus M16、Predator PT516、Pavilion Plus 16、Dell G16/16 Plus、Slim 5 16ABR、Swift 14 14.5、2026 新机）；新增 6 个规格组。来源 blisscomputers / twscreen / eBay / 厂商官网 + 评测页。",
       "2026-10-20 月度巡检（补充）：新增液晶品牌 天马 Tianma（TL）与 龙腾光电 IVO（M14/M15）；新增 4 个系列（TL140BDXP01 14\" 2560x1440 120Hz 40pin、TL140BDXP02 2K165Hz、M140NWF5 14\" FHD 30pin、M140NWHE 14\" 2240x1400 40pin）；修正前缀归属 MNE→CSOT 华星、M→IVO 龙腾（原先 M 误指 CSOT，会把 M140/M156 判成华星）；新增 2 个规格组 + 1 条机型；来源 Panelook / NTCSupply / lpscreen / screens-people。",
       "2026-10-20 月度巡检：新增 14.0\" 16:10 (1920x1200) 面板家族 8 个系列（BOE NE140WUM-N62、友达 B140UAN02.1/NV140WUM-N45/N49、LG LP140WU1-SPB1/SPB2/SPF1、MNE007JA1-1，含 30pin/40pin 区分）；新增 5 条机型映射（ThinkPad T14/T14s Gen5、T14 Gen6、T16 Gen3、EliteBook 840 G9-G11、Dynabook X45W）；新增 2 个规格组；品牌前缀 M(/MNE)=华星光电 CSOT，已在库内，未新增品牌；修正品牌前缀映射 NE→BOE 京东方（原本误落到 N→群创）。",
@@ -2183,6 +2185,240 @@
       "touch": true,
       "thick": "",
       "note": "BOE 15.3寸 16:10 WUXGA **触摸** 40pin 120Hz；联想 15.3 寸机型（Slim 5 15.3 等）原厂常见；具体机型待核"
+    },
+    "NE160QDM-NY3": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 165Hz 40pin；同级 B160QAN02.Q / MNG007DA1-6；ROG Zephyrus M16 GU603 常见；厚度待核"
+    },
+    "NE160QDM-NZ3": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 240Hz 40pin；同级 B160QAN02.2 / MNG007DA2-1；Lenovo Legion 5 Pro 16ARH7H 常见；厚度待核"
+    },
+    "NE160QDM-NZ7": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 240Hz 40pin 500nit；电竞本常见；厚度待核"
+    },
+    "NE160QDM-NYG": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 120Hz 40pin 400nit 100% sRGB；厚度待核"
+    },
+    "NE160QDM-NYL": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 180Hz 40pin IPS；2026 主流 180Hz 电竞档（荣耀 Win H7 / 来酷 战7000P / 七彩虹 隐星 P16 Pro 同规格档）；厚度待核"
+    },
+    "NE160QDM-NZL": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "4.6",
+      "note": "BOE 16寸 2.5K 300Hz IPS 40pin 500nit 100% sRGB WLED；eDP1.4 4lane HBR3；2026 300Hz 电竞机型（神舟 战神 T10 Pro / 机械师 曙光16S 2026 同档）"
+    },
+    "NE160QDM-NM9": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 300Hz **MiniLED** 40pin DCI-P3；MiniLED 背光，普通 WLED 屏不可代用；厚度待核"
+    },
+    "NE160QDM-NM4": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 240Hz **MiniLED** 40pin；ROG Zephyrus M16 MiniLED 版常见；参数按换屏件页，待厂家 datasheet 复核"
+    },
+    "NE160QDM-NM7": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "BOE 16寸 2.5K 240Hz **MiniLED** 40pin；与 NM4/NM8 同族；厚度待核"
+    },
+    "NE160QAM-N62": {
+      "size": "16.0",
+      "res": "3840x2400",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "4.6",
+      "note": "BOE 16寸 4K+ WQUXGA 3840x2400 60Hz 40pin 800nit 100% DCI-P3 1.07B IPS 雾面；与 2.5K 屏同尺寸但分辨率不同，不可互换；高端创作本/4K 版"
+    },
+    "B160QAN02.Q": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "友达 16寸 2.5K 165Hz IPS 40pin 500nit 99% DCI-P3；同级 NE160QDM-NY1/NY3、MNG007DA1-6；ROG Zephyrus M16 GU603 常见"
+    },
+    "B160QAN02.P": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "友达 16寸 2.5K 120Hz IPS 40pin 350nit 100% sRGB；厚度待核"
+    },
+    "B160QAN02.2": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "友达 16寸 2.5K 240Hz IPS 40pin 500nit；同级 NE160QDM-NZ3 / MNG007DA2-1；Legion 5 Pro 16ARH7H 常见"
+    },
+    "B160QAN02.Z": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "2.6",
+      "note": "友达 16寸 2.5K 240Hz IPS 40pin；同级 NE160QDM-NZ4 / N160GME-GQC；Dell Alienware m16 R1 / G16 7630 换屏件同组"
+    },
+    "B160QAN02.6": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "友达 16寸 2.5K 240Hz **MiniLED** 40pin；普通 WLED 屏不可代用；厚度待核"
+    },
+    "B160QAN02.K": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "2.6",
+      "note": "友达 16寸 2.5K 165Hz **MiniLED** 40pin 500nit HDR1000 96% DCI-P3 镜面；普通 WLED 屏不可代用"
+    },
+    "B160QAN03.Z": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "4.6",
+      "note": "友达 16寸 2.5K 40pin IPS 300nit 100% sRGB；刷新率商家标 120Hz/165Hz 不一，装机按实物标签核对"
+    },
+    "B160QAN03.L": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "友达 16寸 2.5K 165Hz 40pin IPS；厚度待核"
+    },
+    "B160ZAN01.U": {
+      "size": "16.0",
+      "res": "3840x2400",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "友达 16寸 4K+ 3840x2400 **MiniLED** 40pin；MSI Stealth 16 AI Studio A1VIG 原厂；刷新率待核"
+    },
+    "MNG007DA1-1": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "华星 CSOT 16寸 2.5K 165Hz 40pin 500nit；Legion Slim 5 16ARP9 / ThinkPad P1 Gen5(21DC) / P16s(21BT) / T16 Gen1(21BV) / Acer Predator Helios 16 PH16-71 常见"
+    },
+    "MNG007DA1-6": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "华星 CSOT 16寸 2.5K 165Hz 40pin；Lenovo FRU 5D11D72093；同级 NE160QDM-NY3 / B160QAN02.Q；ROG Zephyrus M16 GU603 常见"
+    },
+    "MNG007DA2-1": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "华星 CSOT 16寸 2.5K 240Hz 40pin；同级 NE160QDM-NZ3 / B160QAN02.2；Lenovo Legion 5 Pro 16ARH7H 常见"
+    },
+    "N160GME-GQC": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "群创 Innolux 16寸 2.5K 240Hz 40pin；同级 NE160QDM-NZ4 / B160QAN02.Z；Dell Alienware m16 R1 / G16 7630 常见；厚度待核"
+    },
+    "LP160WQ1-SPA1": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "LG 16寸 2.5K 60Hz IPS 40pin 100% DCI-P3 1200:1；LG Gram 16 16Z90P (2021)；带顶部固定耳；厚度待核"
+    },
+    "LP160WQ1-SPB1": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "LG 16寸 2.5K 60Hz IPS 40pin；LG Gram 16 2021-2023 同族；厚度待核"
+    },
+    "LP160WQ1-SPB2": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "thick": "",
+      "note": "LG 16寸 2.5K 60Hz IPS 40pin；LG Gram 16 16Z90S 等 2024 款常见；厚度待核"
     }
   },
   "brands": {
@@ -2196,7 +2432,8 @@
     "M": "IVO 龙腾光电",
     "NE": "BOE 京东方",
     "TL": "Tianma 天马",
-    "MNE": "CSOT 华星光电"
+    "MNE": "CSOT 华星光电",
+    "MNG": "CSOT 华星光电"
   },
   "machines": {
     "Dell Inspiron 15 5510 / 5518 (RegModel P106F, 2021)": {
@@ -2978,6 +3215,169 @@
       "pins": 40,
       "touch": false,
       "note": "2.5K 165Hz OLED 0.2ms；**OLED 不可与 LCD 互换**；IT之家评测"
+    },
+    "Lenovo Legion 5 Pro 16ARH7H (2022, 240Hz)": {
+      "panel": "NE160QDM-NZ3",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 240Hz 40pin；同级 B160QAN02.2 / MNG007DA2-1"
+    },
+    "Lenovo Legion Slim 5 16ARP9 (2024)": {
+      "panel": "MNG007DA1-1",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 165Hz 40pin；CSOT MNG007DA1-1 原厂件"
+    },
+    "Lenovo ThinkPad P1 Gen 5 (21DC)": {
+      "panel": "MNG007DA1-1",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 165Hz 40pin；CSOT MNG007DA1-1"
+    },
+    "Lenovo ThinkPad P16s Gen 1 (21BT)": {
+      "panel": "MNG007DA1-1",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 165Hz 40pin；CSOT MNG007DA1-1"
+    },
+    "Lenovo ThinkPad T16 Gen 1 (21BV)": {
+      "panel": "MNG007DA1-1",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 165Hz 40pin；CSOT MNG007DA1-1"
+    },
+    "Acer Predator Helios 16 PH16-71": {
+      "panel": "MNG007DA1-1",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 165Hz 40pin；CSOT MNG007DA1-1 原厂件"
+    },
+    "Dell Alienware m16 R1 (2023)": {
+      "panel": "N160GME-GQC",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 240Hz 40pin；同级 NE160QDM-NZ4 / B160QAN02.Z；Dell P/N 07CGF2 / T6G36"
+    },
+    "Dell G16 7630 (2023)": {
+      "panel": "N160GME-GQC",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 240Hz 40pin；同级 NE160QDM-NZ4 / B160QAN02.Z；Dell P/N 07CGF2 / T6G36"
+    },
+    "LG Gram 16 16Z90P (2021)": {
+      "panel": "LP160WQ1-SPA1",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 60Hz 40pin；带顶部固定耳；LG P/N 6091L-4373A"
+    },
+    "LG Gram 16 16Z90S (2024)": {
+      "panel": "LP160WQ1-SPB2",
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 2.5K 60Hz 40pin；LP160WQ1-SPB2 / SPA1 同族"
+    },
+    "MSI Stealth 16 AI Studio A1VIG (2024)": {
+      "panel": "B160ZAN01.U",
+      "size": "16.0",
+      "res": "3840x2400",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "16寸 4K+ 3840x2400 MiniLED 40pin；不可用 2.5K 屏代用"
+    },
+    "HP 星 Book Pro 16 2026 (16寸 2.5K 240Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K IPS 240Hz 500nit；面板型号待核（按 16寸 2.5K 40pin 通用组核对）"
+    },
+    "ASUS 无畏 16SE 2026 (16寸 2.5K 144Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K 144Hz；面板型号待核（按 16寸 2.5K 40pin 通用组核对）"
+    },
+    "神舟 战神 T10 Pro (16寸 2.5K 300Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K 300Hz；面板同级 NE160QDM-NZL / NM9，装机按实物标签核对"
+    },
+    "机械师 曙光16S 锐龙 2026 (16寸 2.5K 300Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K 300Hz；面板同级 NE160QDM-NZL / NM9，装机按实物标签核对"
+    },
+    "联想来酷 斗战者 战7000P (16寸 2.5K 180Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K 180Hz 500nit；面板同级 NE160QDM-NYL"
+    },
+    "七彩虹 隐星 P16 Pro (16寸 2.5K 180Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K 180Hz；面板同级 NE160QDM-NYL"
+    },
+    "荣耀 Win H7 (16寸 2.5K 180Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K 180Hz 500nit；面板同级 NE160QDM-NYL"
+    },
+    "神舟 战神 T8 Pro 2026 (16寸 2.5K 180Hz)": {
+      "size": "16.0",
+      "res": "2560x1600",
+      "iface": "eDP",
+      "pins": 40,
+      "touch": false,
+      "note": "2026 款：16寸 2.5K 180Hz；面板同级 NE160QDM-NYL"
     }
   },
   "machine_groups": {
@@ -3110,7 +3510,9 @@
       "联想 小新Pro16 2.5K / ThinkBook 16+ 2.5K",
       "联想 Yoga Pro 16 / Legion 16(2.5K档)",
       "戴尔 Dell Inspiron 16 Plus (2.5K档)",
-      "华硕 ASUS VivoBook Pro 16 / Vivobook 16 (2.5K档)"
+      "华硕 ASUS VivoBook Pro 16 / Vivobook 16 (2.5K档)",
+      "惠普 HP 星 Book Pro 16 2026 (240Hz)",
+      "华硕 无畏 16SE 2026 (144Hz)"
     ],
     "16.0\" 2520x1680 eDP 30pin": [
       "华为 HUAWEI MateBook 16 (2021, 3:2)"
@@ -3165,6 +3567,26 @@
       "华硕 无畏 Pro16 2026",
       "荣耀 MagicBook 16 2026",
       "小米 RedmiBook Pro 16 (OLED 档)"
+    ],
+    "16.0\" 2560x1600 eDP 40pin 180Hz": [
+      "荣耀 Win H7",
+      "联想来酷 斗战者 战7000P",
+      "七彩虹 隐星 P16 Pro",
+      "神舟 战神 T8 Pro 2026",
+      "荣耀 MagicBook 16 2026"
+    ],
+    "16.0\" 2560x1600 eDP 40pin 300Hz（电竞）": [
+      "神舟 战神 T10 Pro",
+      "机械师 曙光16S 锐龙 2026",
+      "16 寸 300Hz 电竞机型（NE160QDM-NZL / NM9 同级）"
+    ],
+    "16.0\" 2560x1600 eDP 40pin 240Hz MiniLED（不可用 WLED 代）": [
+      "ROG Zephyrus M16 MiniLED 版",
+      "16 寸 MiniLED 240Hz 电竞机型（NE160QDM-NM4/NM7/NM8、B160QAN02.6）"
+    ],
+    "16.0\" 3840x2400 eDP 40pin（4K+）": [
+      "MSI Stealth 16 AI Studio A1VIG (B160ZAN01.U MiniLED)",
+      "16 寸 4K+ 创作本（NE160QAM-N62 60Hz 800nit）"
     ]
   }
 }
