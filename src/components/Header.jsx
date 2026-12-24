@@ -62,6 +62,9 @@ export default function Header() {
             <Link href="/"
               className="whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg transition-colors bg-[#f5f5f5] text-[#1a1a1a]"
             >{t('nav.home')}</Link>
+            <Link href="/schematic"
+              className="whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg transition-colors bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8]"
+            >Crazy维修图纸</Link>
             <a href="https://v.douyin.com/NvUr5C82ZDM/" target="_blank" rel="noopener"
               className="flex items-center gap-1 whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8] transition-colors"
               title="浩哥维修实录 @Crazy维修 抖音">
