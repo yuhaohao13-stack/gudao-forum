@@ -1,8 +1,19 @@
 import Link from 'next/link'
+import SharePost from '@/components/SharePost'
 
 export const metadata = {
   title: 'Crazy维修 图纸库 — 离线图纸库（126 个加密图纸包 / 约 138GB）',
   description: 'Crazy维修图纸库：138GB 离线维修图纸库，126 个加密图纸包 — 点位图、原理图 PDF、高清图、维修彩图、BIOS/EC。一机一码，终身使用 + 终身免费更新。',
+  openGraph: {
+    title: 'Crazy维修 图纸库 — 138GB 离线维修图纸库（126 个加密图纸包）',
+    description: '138GB 离线维修图纸库，126 个加密图纸包：点位图、原理图 PDF、高清图、维修彩图、BIOS/EC。一机一码，终身使用 + 终身免费更新。',
+    url: 'https://www.gudaoforum.com/schematic',
+    siteName: '古道论坛',
+    type: 'website',
+    locale: 'zh_CN',
+    images: [{ url: 'https://www.gudaoforum.com/videos/schematic-intro-cn-poster.jpg' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Crazy维修 图纸库 — 138GB 离线维修图纸库', description: '126 个加密图纸包 · 点位图·原理图·高清图·维修彩图', images: ['https://www.gudaoforum.com/videos/schematic-intro-cn-poster.jpg'] },
 }
 
 const S = {
@@ -21,6 +32,10 @@ export default function SchematicPage() {
       </nav>
 
       <h1 style={{ fontSize: 26, fontWeight: 800, marginBottom: 8 }}>Crazy维修 图纸库 · 视频介绍</h1>
+      <SharePost
+        title="Crazy维修 图纸库 · 视频介绍（138GB / 126 个加密图纸包）"
+        text="138GB 离线维修图纸库，126 个加密图纸包：点位图、原理图 PDF、高清图、维修彩图、BIOS/EC 全都有。一机一码，终身使用 + 终身免费更新。"
+      />
       <p style={{ color: '#333', lineHeight: 1.8, marginBottom: 6 }}>
         138GB 离线维修图纸库，126 个加密图纸包：手机、平板、笔记本、台式机主板、显卡。
         点位图、原理图 PDF、高清图、维修彩图、BIOS/EC 全都有，不联网打开就查。
