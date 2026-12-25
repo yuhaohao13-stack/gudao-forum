@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { MessageCircle, Megaphone, Pin, FileText, Eye, Clock, Flame, ArrowRight, Monitor, Flower2, Package, BookOpen, Sparkles, Gamepad2, Wrench } from 'lucide-react'
 import { useAuth } from '@/components/AuthProvider'
+import ShareButton from '@/components/ShareButton'
 import { canViewTech, TECH_CATEGORY_SLUG, displayMemberCount } from '@/lib/member'
 import CheckInButton from '@/components/CheckInButton'
 import { createClient } from '@/lib/supabase/client'
@@ -191,6 +192,9 @@ export default function Home() {
                       <span className="text-[10px]">🎨</span>
                       <span className="text-[10px]">💪</span>
                       <span className="text-[10px]">💰</span>
+                    </div>
+                    <div className="mt-1.5 flex justify-center">
+                      <ShareButton title="古道论坛｜国际中文社区·以文会友·在线聊天" />
                     </div>
                   </div>
                 </div>
