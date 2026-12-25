@@ -194,7 +194,7 @@ export default function Home() {
                       <span className="text-[10px]">💰</span>
                     </div>
                     <div className="mt-1.5 flex justify-center">
-                      <ShareButton title="古道论坛｜国际中文社区·以文会友·在线聊天" />
+                      <ShareButton title="古道论坛｜国际中文社区·以文会友·在线聊天" label="分享本站" className="btn-secondary text-xs whitespace-nowrap" />
                     </div>
                   </div>
                 </div>

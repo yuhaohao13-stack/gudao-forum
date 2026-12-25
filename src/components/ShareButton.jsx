@@ -6,7 +6,7 @@ import { Share2 } from 'lucide-react'
  * 分享按钮：手机调系统分享面板；电脑/不支持时复制链接
  * 分享出去的永远是干净链接（去掉查询参数）
  */
-export default function ShareButton({ title = '', showLabel = true, className = '' }) {
+export default function ShareButton({ title = '', showLabel = true, label = '', className = '' }) {
   const [done, setDone] = useState(false)
 
   const onShare = async () => {
@@ -35,7 +35,7 @@ export default function ShareButton({ title = '', showLabel = true, className = 
       className={`inline-flex items-center gap-1.5 text-[#aaa] hover:text-[#c23531] transition-colors ${className}`}
     >
       <Share2 size={14} className="inline-block align-text-bottom" />
-      <span>{done ? '已复制 ✅' : (showLabel ? '分享' : '')}</span>
+      <span>{done ? '已复制 ✅' : (label || (showLabel ? '分享' : ''))}</span>
     </button>
   )
 }
