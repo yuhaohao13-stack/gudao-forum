@@ -242,7 +242,7 @@ export default async function Page({ params }) {
     const [rRes, lRes] = await Promise.all([
       supabaseService()
         .from('replies')
-        .select('id, author_id, content, is_deleted, created_at, profiles(username, display_name)')
+        .select('id, author_id, content, content_en, is_deleted, created_at, profiles(username, display_name)')
         .eq('thread_id', id)
         .order('created_at'),
       supabaseService()
@@ -253,7 +253,7 @@ export default async function Page({ params }) {
     replies = (rRes.data || []).map((r) => ({
       id: r.id,
       author_id: r.author_id,
-      content: r.content,
+      content: (isEn && r.content_en) ? r.content_en : r.content,
       is_deleted: r.is_deleted,
       createdAtText: fmtDate(r.created_at),
       author: r.profiles
