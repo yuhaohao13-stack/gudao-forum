@@ -1,4 +1,5 @@
 import { cache } from 'react'
+import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { createClient as createServerClient } from '@/lib/supabase/server'
@@ -11,8 +12,7 @@ import ThreadDetail from './_detail'
 
 // 2026-12-09：改 ISR（60s）。原来 force-dynamic 导致每个爬虫请求都跑函数，
 // 30 天 11.4 万次调用、22 GB·h，大部分是搜索引擎重复抓 1,529 个帖子页。
-export const dynamic = 'force-static'
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 
 const PREVIEW_LEN = 150
 
@@ -30,7 +30,7 @@ const getThread = cache(async (id) => {
   try {
     const { data } = await supabaseService()
       .from('threads')
-      .select('id, title, brand, fault, content, images, view_count, reply_count, created_at, categories(name, slug), profiles(username, display_name, role)')
+      .select('id, title, title_en, brand, fault, content, content_en, images, view_count, reply_count, created_at, categories(name, slug), profiles(username, display_name, role)')
       .eq('id', id)
       .maybeSingle()
     return data
@@ -39,6 +39,14 @@ const getThread = cache(async (id) => {
     return null
   }
 })
+
+
+async function isEnRequest() {
+  try {
+    const h = await headers()
+    return h.get('x-site-en') === '1'
+  } catch { return false }
+}
 
 // 摘录清洗：去链接/分隔线/多余空白（与 meta description 同一套处理）
 function cleanText(text) {
@@ -71,8 +79,26 @@ export async function generateMetadata({ params }) {
     return { title: '古道论坛' }
   }
   const thread = await getThread(id)
+  const isEn = await isEnRequest()
   if (!thread || !thread.title) {
-    return { title: { absolute: '帖子 - 古道论坛' } }
+    return { title: { absolute: isEn ? 'Thread - Gudao Forum' : '帖子 - 古道论坛' } }
+  }
+  if (isEn && thread.title_en) {
+    const tEn = String(thread.title_en).replace(/^📱\s*|^📺\s*|^🔧\s*/g, '').trim()
+    const dEn = cleanText(thread.content_en || '').slice(0, 140)
+    return {
+      title: { absolute: tEn.slice(0, 60) },
+      description: dEn ? dEn + ' | Gudao Forum' : 'Gudao Forum thread.',
+      alternates: {
+        canonical: 'https://www.gudaoforum.com/en/t/' + id,
+        languages: {
+          'zh-CN': 'https://www.gudaoforum.com/t/' + id,
+          en: 'https://www.gudaoforum.com/en/t/' + id,
+          'x-default': 'https://www.gudaoforum.com/t/' + id,
+        },
+      },
+      openGraph: { title: tEn.slice(0, 60), description: dEn, type: 'article', url: 'https://www.gudaoforum.com/en/t/' + id },
+    }
   }
 
   // 标题：帖子标题（截断过长）+ 品牌/故障词
@@ -156,7 +182,8 @@ export default async function Page({ params }) {
   if (!thread || !thread.title) notFound()
 
   const isTech = thread.categories?.slug === 'tech'
-  const fullContent = thread.content || ''
+  const isEn = await isEnRequest()
+  const fullContent = (isEn && thread.content_en) ? thread.content_en : (thread.content || '')
   let view = 'full'
   let lockReason = null
 
@@ -188,7 +215,7 @@ export default async function Page({ params }) {
   // 传给客户端的帖子元信息（绝不包含 content 列 → 锁定视图不会把全文带到客户端）
   const meta = {
     id: thread.id,
-    title: thread.title,
+    title: (isEn && thread.title_en) ? thread.title_en : thread.title,
     brand: thread.brand,
     fault: thread.fault,
     images: thread.images,
