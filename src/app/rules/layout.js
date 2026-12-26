@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '古道论坛社区规则 - 用户协议隐私政策免责声明',
   },
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/rules',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/rules')
 }
 
 export default function Layout({ children }) {

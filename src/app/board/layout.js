@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '古道论坛板块 - 论坛分类列表 | 科技生活文化',
   },
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/board',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/board')
 }
 
 export default function BoardLayout({ children }) {

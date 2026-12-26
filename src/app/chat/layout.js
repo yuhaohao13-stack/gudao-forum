@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '古道论坛聊天室 - 全球华人在线聊天交友 | 免费中文聊天',
   },
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/chat',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/chat')
 }
 
 export default function ChatLayout({ children }) {

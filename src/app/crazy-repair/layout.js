@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: 'Crazy维修介绍 - 威海手机电脑维修 | 古道论坛',
   },
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/crazy-repair',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/crazy-repair')
 }
 
 export default function Layout({ children }) {

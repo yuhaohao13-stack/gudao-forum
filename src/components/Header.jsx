@@ -13,6 +13,7 @@ import WeatherBar from './WeatherBar'
 export default function Header() {
   const { user, profile, loading } = useAuth()
   const { lang, toggleLang, t } = useLanguage()
+  const ln = (path) => (lang === 'en' && path !== '/en' ? (path === '/' ? '/en' : '/en' + path) : path)
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
   const supabase = createClient()
@@ -28,7 +29,7 @@ export default function Header() {
   const handleSearch = (e) => {
     e.preventDefault()
     if (search.trim()) {
-      router.push(`/search?q=${encodeURIComponent(search.trim())}`)
+      router.push(ln(`/search?q=${encodeURIComponent(search.trim())}`))
       setShowSearch(false)
     }
   }
@@ -39,9 +40,9 @@ export default function Header() {
         {/* 顶部行：天气左 + Logo中 + 语言右 */}
         <div className="flex items-center h-20 sm:h-24 relative">
           <WeatherBar />
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 sm:gap-3 group whitespace-nowrap">
+          <Link href={ln("/")} className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 sm:gap-3 group whitespace-nowrap">
             <Landmark size={36} className="inline-block" />
-            <span className="text-[2rem] sm:text-[2.25rem] font-bold tracking-wide text-[#1a1a1a]">古道论坛</span>
+            <span className="text-[2rem] sm:text-[2.25rem] font-bold tracking-wide text-[#1a1a1a]">{t('site.name')}</span>
           </Link>
           <div className="flex-1"></div>
           <button onClick={toggleLang}
@@ -59,24 +60,24 @@ export default function Header() {
         <div className="flex items-center justify-between pb-3 gap-1 overflow-x-auto scrollbar-none">
           {/* 左：导航 + 打赏 */}
           <div className="flex items-center gap-4 shrink-0">
-            <Link href="/"
+            <Link href={ln("/")}
               className="whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg transition-colors bg-[#f5f5f5] text-[#1a1a1a]"
             >{t('nav.home')}</Link>
-            <Link href="/schematic"
+            <Link href={ln("/schematic")}
               className="whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg transition-colors bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8]"
-            >Crazy维修图纸</Link>
+            >{t('nav.schematic')}</Link>
             <a href="https://v.douyin.com/NvUr5C82ZDM/" target="_blank" rel="noopener"
               className="flex items-center gap-1 whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8] transition-colors"
-              title="浩哥维修实录 @Crazy维修 抖音">
+              title={t('nav.douyin_title')}>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" className="shrink-0">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.88 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.35 0 .69.06 1.01.18V8.48a6.34 6.34 0 0 0-1.01-.08C5.9 8.4 3 11.3 3 14.86c0 3.56 2.9 6.46 6.46 6.46 3.56 0 6.46-2.9 6.46-6.46V9.33a8.28 8.28 0 0 0 4.67 1.4v-3.4a4.84 4.84 0 0 1-1-.64z"/>
               </svg>
-              <span>抖音</span>
+              <span>{t('nav.douyin')}</span>
             </a>
             <DonateButton className="flex items-center gap-1.5 whitespace-nowrap text-lg sm:text-xl font-bold px-6 py-4 rounded-lg bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8] transition-colors" />
-            <Link href="/crazy-repair" className="flex items-center gap-1 whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8] transition-colors">
+            <Link href={ln("/crazy-repair")} className="flex items-center gap-1 whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8] transition-colors">
               <Wrench size={14} />
-              <span>Crazy维修</span>
+              <span>{t('nav.crazy_repair')}</span>
             </Link>
           </div>
 
@@ -101,26 +102,26 @@ export default function Header() {
             ) : user ? (
               <div className="flex items-center gap-1 sm:gap-1.5">
                 {/* 会员名：桌面全显示，移动端也全显示 */}
-                <Link href={`/profile/${user.id}`} className="flex items-center gap-1 btn-ghost !px-1.5 sm:!px-2 !py-1">
+                <Link href={ln(`/profile/${user.id}`)} className="flex items-center gap-1 btn-ghost !px-1.5 sm:!px-2 !py-1">
                   <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#c23531] flex items-center justify-center text-[10px] sm:text-xs text-white font-bold">
                     {(profile?.display_name || profile?.username || '?')[0]}
                   </span>
-                  <span className="hidden sm:inline text-[10px] sm:text-xs text-[#999] font-normal whitespace-nowrap">{t('nav.profile')}：</span>
+                  <span className="hidden sm:inline text-[10px] sm:text-xs text-[#999] font-normal whitespace-nowrap">{t('nav.profile')}</span>
                   <span className="text-[10px] sm:text-sm font-medium text-[#555] max-w-[5em] truncate">
                     {profile?.display_name || profile?.username || ''}
                   </span>
                 </Link>
                 {/* 私信：桌面显示完整，移动端仅图标 */}
-                <Link href="/messages" className="btn-ghost !px-1.5 sm:!px-2 !py-1.5 flex items-center gap-0.5 sm:gap-1">
+                <Link href={ln("/messages")} className="btn-ghost !px-1.5 sm:!px-2 !py-1.5 flex items-center gap-0.5 sm:gap-1">
                   <span className="hidden sm:inline text-xs text-[#999]">{t('nav.messages')}</span>
                   <MessageCircle size={16} className="inline-block align-text-bottom" />
                   {UnreadBadge && <UnreadBadge />}
                 </Link>
-                <Link href="/new-thread" className="btn-primary !px-2 sm:!px-3 !py-1.5 !text-xs whitespace-nowrap">
+                <Link href={ln("/new-thread")} className="btn-primary !px-2 sm:!px-3 !py-1.5 !text-xs whitespace-nowrap">
                   <Pencil size={16} className="inline-block align-text-bottom" /> <span className="hidden sm:inline">{t('nav.new_thread')}</span>
                 </Link>
                 {isAdmin && (
-                  <Link href="/admin" className="btn-ghost !text-xs">{t('nav.admin')}</Link>
+                  <Link href={ln("/admin")} className="btn-ghost !text-xs">{t('nav.admin')}</Link>
                 )}
                 <button onClick={handleLogout} className="btn-ghost !px-1.5 !py-1.5 text-[#999] hover:text-[#c23531]">
                   <span className="hidden sm:inline !text-xs">{t('nav.logout')}</span>
@@ -129,8 +130,8 @@ export default function Header() {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <Link href="/login" className="text-xs sm:text-sm text-[#888] hover:text-[#1a1a1a] transition-colors">{t('nav.login')}</Link>
-                <Link href="/register" className="btn-primary !px-2 sm:!px-3 !py-1.5 !text-xs">{t('nav.register')}</Link>
+                <Link href={ln("/login")} className="text-xs sm:text-sm text-[#888] hover:text-[#1a1a1a] transition-colors">{t('nav.login')}</Link>
+                <Link href={ln("/register")} className="btn-primary !px-2 sm:!px-3 !py-1.5 !text-xs">{t('nav.register')}</Link>
               </div>
             )}
 

@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // geoip-lite 是原生数据包，不要被 Turbopack 打包（Node 运行时读取）
+  serverExternalPackages: ['geoip-lite'],
   // ═══════════════════════════════════════════════
   // 安全响应头（覆盖所有路径）
   // ═══════════════════════════════════════════════

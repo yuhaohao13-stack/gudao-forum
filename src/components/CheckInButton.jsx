@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react'
 import { useAuth } from './AuthProvider'
 import Link from 'next/link'
 import { CheckCircle, Loader2 } from 'lucide-react'
+import { useLanguage } from '@/lib/LanguageContext'
 
 export default function CheckInButton({ className = '' }) {
+  const { t } = useLanguage()
   const { user, profile } = useAuth()
   const [loading, setLoading] = useState(false)
   const [checkedIn, setCheckedIn] = useState(false)
@@ -43,7 +45,7 @@ export default function CheckInButton({ className = '' }) {
     return (
       <Link href="/login" className={`inline-flex items-center gap-1 whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-[#f5f5f5] text-[#1a1a1a] hover:bg-[#e8e8e8] transition-colors ${className}`}>
         <CheckCircle size={14} />
-        <span>签到</span>
+        <span>{t('checkin.button')}</span>
       </Link>
     )
   }
@@ -65,7 +67,7 @@ export default function CheckInButton({ className = '' }) {
       ) : (
         <CheckCircle size={14} />
       )}
-      <span>{checkedIn ? '已签到' : '签到'}</span>
+      <span>{checkedIn ? t('checkin.done') : t('checkin.button')}</span>
     </button>
   )
 }

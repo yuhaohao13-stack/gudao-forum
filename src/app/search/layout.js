@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '古道论坛搜索 - 搜索帖子内容',
   },
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/search',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/search')
 }
 
 export default function Layout({ children }) {

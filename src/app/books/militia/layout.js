@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '民兵训练手册 · 在线阅读（626页） | 古道论坛',
   },
@@ -9,6 +10,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/books/militia',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/books/militia')
 }
 
 export default function MilitiaBookLayout({ children }) {

@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '维修案例 - 品牌分类与案例列表 | 古道论坛',
   },
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/c/tech',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/c/tech')
 }
 
 export default function TechBoardLayout({ children }) {

@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '彩票模拟器 - 双色球大乐透3D4DTOTO在线摇奖',
   },
@@ -11,6 +12,10 @@ export const metadata = {
     type: 'website',
   },
   alternates: { canonical: 'https://www.gudaoforum.com/lottery' },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/lottery')
 }
 
 export default function LotteryLayout({ children }) {

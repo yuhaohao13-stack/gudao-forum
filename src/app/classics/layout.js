@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizeMetadata } from '@/lib/i18n-meta'
+const zhMeta = {
   title: {
     absolute: '古道论坛古典文学 - 唐诗三百首四大名著成语故事',
   },
@@ -7,6 +8,10 @@ export const metadata = {
   alternates: {
     canonical: 'https://www.gudaoforum.com/classics',
   },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/classics')
 }
 
 export default function Layout({ children }) {

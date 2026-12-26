@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { MessageCircle, X } from 'lucide-react'
+import { useLanguage } from '@/lib/LanguageContext'
 
 // 联系信息
 const WECHAT_ID = 'crazy-repair'
@@ -9,6 +10,7 @@ const EMAIL_QQ = '994730969@qq.com'
 const EMAIL_GMAIL = 'yuhaohao13@gmail.com'
 
 export default function FloatingButtons() {
+  const { t } = useLanguage()
   const [showContact, setShowContact] = useState(false)
   useEffect(() => {
     const openHandler = () => setShowContact(true)
@@ -72,7 +74,7 @@ export default function FloatingButtons() {
             backgroundColor: '#2563eb', color: '#fff', border: 'none',
             cursor: 'pointer', display: 'flex', alignItems: 'center',
             justifyContent: 'center', transition: 'all 0.2s ease',
-          }} title="联系Crazy维修">
+          }} title={t('contact.title_attr')}>
           <MessageCircle size={22} />
         </button>
       </div>
@@ -101,17 +103,17 @@ export default function FloatingButtons() {
 
             <div style={{ textAlign: 'center', marginBottom: '0.75rem' }}>
               <div style={{ fontSize: '1.5rem', marginBottom: '0.25rem' }}>🔧</div>
-              <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1a1a1a' }}>古道论坛 — 联系我们</h3>
-              <p style={{ fontSize: '0.65rem', color: '#999', marginTop: '0.2rem' }}>威海手机电脑维修 · 2007年至今</p>
+              <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1a1a1a' }}>{t('contact.title')}</h3>
+              <p style={{ fontSize: '0.65rem', color: '#999', marginTop: '0.2rem' }}>{t('contact.sub')}</p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.8rem' }}>
-              {/* 💚 微信 */}
+              {/* {t('contact.wechat')} */}
               <button onClick={handleWechat} style={btnBase}>
                 <div style={iconCircle('#07c160')}><MessageCircle size={16} color="#fff" /></div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>💚 微信 <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>· 点击复制去添加好友</span></div>
-                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{copied === 'wechat' ? '✅ 已复制' : WECHAT_ID}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{t('contact.wechat')} <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>{t('contact.wechat_hint')}</span></div>
+                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{copied === 'wechat' ? t('contact.copied') : WECHAT_ID}</div>
                 </div>
                 <span style={{ color: '#07c160', fontSize: '0.8rem' }}>→</span>
               </button>
@@ -120,7 +122,7 @@ export default function FloatingButtons() {
               <a href="https://wa.me/6586208789" target="_blank" rel="noopener noreferrer" style={{...btnBase, textDecoration:'none'}}>
                 <div style={iconCircle('#25D366')}><span style={{fontSize:'0.9rem'}}>📞</span></div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>📞 WhatsApp / 电话 <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>· 点击直接对话</span></div>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{t('contact.whatsapp')} <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>{t('contact.whatsapp_hint')}</span></div>
                   <div style={{ fontSize: '0.65rem', color: '#666' }}>+65 8620 8789</div>
                 </div>
                 <span style={{ color: '#25D366', fontSize: '0.8rem' }}>→</span>
@@ -132,8 +134,8 @@ export default function FloatingButtons() {
               }} style={btnBase}>
                 <div style={iconCircle('#ea4335')}>📧</div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>📧 QQ邮箱 <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>· 点击复制去发邮件</span></div>
-                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{copied === 'qq' ? '✅ 已复制' : '994730969@qq.com'}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{t('contact.qq')} <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>{t('contact.qq_hint')}</span></div>
+                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{copied === 'qq' ? t('contact.copied') : '994730969@qq.com'}</div>
                 </div>
                 <span style={{ color: '#ea4335', fontSize: '0.8rem' }}>→</span>
               </button>
@@ -144,8 +146,8 @@ export default function FloatingButtons() {
               }} style={btnBase}>
                 <div style={iconCircle('#4285F4')}>📧</div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>📧 谷歌邮箱 <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>· 点击复制去发邮件</span></div>
-                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{copied === 'gmail' ? '✅ 已复制' : 'yuhaohao13@gmail.com'}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{t('contact.gmail')} <span style={{ fontSize: '0.5rem', color: '#999', fontWeight: 400 }}>{t('contact.gmail_hint')}</span></div>
+                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{copied === 'gmail' ? t('contact.copied') : 'yuhaohao13@gmail.com'}</div>
                 </div>
                 <span style={{ color: '#4285F4', fontSize: '0.8rem' }}>→</span>
               </button>
@@ -154,7 +156,7 @@ export default function FloatingButtons() {
               <a href="https://www.crazy-repair.com" target="_blank" rel="noopener" style={btnBase}>
                 <div style={iconCircle('#2563eb')}>🔧</div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>官方网站</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{t('contact.website')}</div>
                   <div style={{ fontSize: '0.65rem', color: '#666' }}>www.crazy-repair.com</div>
                 </div>
                 <span style={{ color: '#2563eb', fontSize: '0.8rem' }}>→</span>
@@ -172,8 +174,8 @@ export default function FloatingButtons() {
                   </svg>
                 </div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>抖音</div>
-                  <div style={{ fontSize: '0.65rem', color: '#666' }}>@Crazy维修 浩哥维修实录</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{t('contact.douyin')}</div>
+                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{t('contact.douyin_hint')}</div>
                 </div>
                 <span style={{ color: '#fe2c55', fontSize: '0.8rem' }}>→</span>
               </a>
@@ -182,8 +184,8 @@ export default function FloatingButtons() {
               <div style={btnBase}>
                 <div style={iconCircle('#f59e0b')}>📍</div>
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>📍 到店维修</div>
-                  <div style={{ fontSize: '0.65rem', color: '#666' }}>威海环翠区西门31号</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{t('contact.visit')}</div>
+                  <div style={{ fontSize: '0.65rem', color: '#666' }}>{t('contact.address')}</div>
                 </div>
               </div>
             </div>

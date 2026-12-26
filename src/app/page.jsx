@@ -19,6 +19,28 @@ const CAT_ICONS = {
   fiction: <BookOpen size={20} className="inline-block" />,
 }
 
+
+const EN_GAMES = {
+  racing: { name: '🏎️ Racing', desc: 'Dodge traffic, endless run' },
+  mario: { name: '🍄 Super Mario', desc: 'Classic platform jumping' },
+  target: { name: '🎯 Target', desc: '60 seconds, shoot moving targets' },
+  memory: { name: '🧠 Memory', desc: 'Flip cards and match pairs' },
+  puzzle: { name: '🧩 Sliding Puzzle', desc: 'Slide the tiles back in order' },
+  defender: { name: '🪐 Planet Defense', desc: 'Protect the planet from meteors' },
+  bounce: { name: '🐱 Jump Up', desc: 'Keep jumping higher' },
+  pong: { name: '🕹️ Pong', desc: 'Classic pong vs AI' },
+  snake: { name: '🐍 Snake', desc: 'Eat and grow, avoid the walls' },
+  tetris: { name: '🧱 Tetris', desc: 'Stack blocks and clear lines' },
+  breakout: { name: '🏓 Breakout', desc: 'Bounce the ball, break the bricks' },
+  '2048': { name: '🔢 2048', desc: 'Merge numbers to the limit' },
+  whackamole: { name: '🔨 Whack-a-Mole', desc: '30 seconds, hit the moles' },
+  invaders: { name: '👾 Space Invaders', desc: 'Shoot the invaders' },
+  pacman: { name: '🟡 Pac-Man', desc: 'Maze, dots and ghosts' },
+  minesweeper: { name: '💣 Minesweeper', desc: 'Clear the board by logic' },
+  dino: { name: '🏃 Dino Run', desc: 'Endless runner, jump the obstacles' },
+  flappy: { name: '🐦 Flappy Bird', desc: 'Tap through the pipes' },
+}
+
 const GAMES = [
   { slug: 'racing', name: '🏎️ 赛车', desc: '躲避来车，无尽狂飙' },
   { slug: 'mario', name: '🍄 超级玛丽', desc: '经典平台跳跃，勇闯关卡' },
@@ -83,8 +105,7 @@ export default function Home() {
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      {/* 2026-12-10 GSC「重复网页，用户未选定规范网页」修复：首页缺 canonical */}
-      <link rel="canonical" href="https://www.gudaoforum.com/" />
+      {/* canonical 由 layout generateMetadata 输出（含 hreflang），此处不再手写避免重复 */}
       {/* ===== 站点头部（一排） ===== */}
       <div className="flex items-center justify-between gap-4 py-3 sm:py-4 flex-wrap anim-fade-in">
         <div className="flex items-center gap-3 sm:gap-5 text-sm flex-wrap">
@@ -152,7 +173,7 @@ export default function Home() {
                   className={`flex items-center gap-2 px-3 py-2.5 hover:bg-[#fafafa] transition-colors ${i > 0 ? `anim-delay-${i}` : ''}`}>
                   <Pin size={14} className="text-[#b8860b] shrink-0 inline-block" />
                   <span className="text-sm font-medium text-[#1a1a1a] truncate">{t.title}</span>
-                  <span className="ml-auto text-xs text-[#bbb] shrink-0">{new Date(t.created_at).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })}</span>
+                  <span className="ml-auto text-xs text-[#bbb] shrink-0">{new Date(t.created_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-CN', { month: 'short', day: 'numeric' })}</span>
                 </Link>
               ))}
             </div>
@@ -167,7 +188,7 @@ export default function Home() {
                 {/* 照片 — 靠左（中间分割线旁） */}
                 <img
                   src="/images/hao-tiananmen.jpg?v=2"
-                  alt="站长浩哥风采"
+                  alt={t('home.master_alt')}
                   style={{height:'140px', width:'auto', maxWidth:'100%', display:'block'}}
                 />
                 {/* 虚影 + 文字 — 从照片向右延伸到页面右端 */}
@@ -194,7 +215,7 @@ export default function Home() {
                       <span className="text-[10px]">💰</span>
                     </div>
                     <div className="mt-1.5 flex justify-center">
-                      <ShareButton title="古道论坛｜国际中文社区·以文会友·在线聊天" label="分享本站" className="btn-secondary text-xs whitespace-nowrap" />
+                      <ShareButton title={t('home.share_title')} label={t('home.share_label')} className="btn-secondary text-xs whitespace-nowrap" />
                     </div>
                   </div>
                 </div>
@@ -213,10 +234,10 @@ export default function Home() {
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1d4ed8] to-[#3b82f6] text-white flex items-center justify-center shrink-0"><Monitor size={20} /></div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-sm text-[#1a1a1a]">电脑液晶通用查询</span>
-                <span className="text-[8px] px-1.5 py-0.5 rounded-full bg-[#1d4ed8]/10 text-[#1d4ed8] font-medium">会员专享</span>
+                <span className="font-bold text-sm text-[#1a1a1a]">{t('home.card_lcd')}</span>
+                <span className="text-[8px] px-1.5 py-0.5 rounded-full bg-[#1d4ed8]/10 text-[#1d4ed8] font-medium">{t('home.card_lcd_tag')}</span>
               </div>
-              <div className="text-[10px] text-[#888] mt-0.5 leading-tight truncate">输入液晶编号或电脑型号 · 查通用液晶型号 + 对应电脑机型 · 换屏必备</div>
+              <div className="text-[10px] text-[#888] mt-0.5 leading-tight truncate">{t('home.card_lcd_desc')}</div>
             </div>
             <span className="text-[#1d4ed8] text-[10px] font-semibold shrink-0">→</span>
           </div>
@@ -232,10 +253,10 @@ export default function Home() {
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#b45309] to-[#d97706] text-white flex items-center justify-center text-lg shrink-0"><Wrench size={20} /></div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-sm text-[#1a1a1a]">维修案例</span>
-                    <span className="text-[8px] px-1.5 py-0.5 rounded-full bg-[#b45309]/10 text-[#b45309] font-medium">品牌×故障</span>
+                    <span className="font-bold text-sm text-[#1a1a1a]">{t('home.card_tech')}</span>
+                    <span className="text-[8px] px-1.5 py-0.5 rounded-full bg-[#b45309]/10 text-[#b45309] font-medium">{t('home.card_tech_tag')}</span>
                   </div>
-                  <div className="text-[10px] text-[#888] mt-0.5 leading-tight truncate">苹果/三星/华为/小米等品牌维修案例 · 不开机/屏幕/主板等故障分类 · 抖音视频同步</div>
+                  <div className="text-[10px] text-[#888] mt-0.5 leading-tight truncate">{t('home.card_tech_desc')}</div>
                 </div>
                 <span className="text-[#b45309] text-[10px] font-semibold shrink-0">→</span>
               </div>
@@ -247,8 +268,8 @@ export default function Home() {
           <div className="flex items-center gap-2.5 h-full">
             <div className="w-9 h-9 rounded-xl bg-[#c23531] bg-opacity-10 flex items-center justify-center text-lg shrink-0">💬</div>
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-[#1a1a1a]">在线聊天室</div>
-              <div className="text-[9px] text-[#999] leading-tight truncate">会员可参与聊天 · 实时在线 · 以文会友</div>
+              <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_chat')}</div>
+              <div className="text-[9px] text-[#999] leading-tight truncate">{t('home.card_chat_desc')}</div>
             </div>
             <span className="text-[10px] text-[#c23531] font-medium shrink-0">→</span>
           </div>
@@ -261,8 +282,8 @@ export default function Home() {
               <div className="flex items-center gap-2">
                 <div className="text-base shrink-0">{CAT_ICONS[c.slug] || <FileText size={16} className="inline-block" />}</div>
                 <div className="min-w-0">
-                  <div className="font-semibold text-xs text-[#1a1a1a] truncate">{c.name}</div>
-                  <div className="text-[10px] text-[#aaa] truncate leading-tight">{c.description}</div>
+                  <div className="font-semibold text-xs text-[#1a1a1a] truncate">{lang === 'en' ? t('board.' + c.slug, c.name) : c.name}</div>
+                  <div className="text-[10px] text-[#aaa] truncate leading-tight">{lang === 'en' ? '' : c.description}</div>
                 </div>
               </div>
             </Link>
@@ -276,8 +297,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#4f46e5] to-[#059669] flex items-center justify-center text-sm shrink-0 shadow-sm">🤖</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">AI 智能工具箱</div>
-                <div className="text-[9px] text-[#999] leading-tight">DeepSeek深度推理·Gemini极速问答</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_ai')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_ai_desc')}</div>
               </div>
               <span className="text-[10px] text-[#4f46e5] font-medium shrink-0">→</span>
             </div>
@@ -288,8 +309,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#a855f7] flex items-center justify-center text-sm shrink-0 shadow-sm">🗺️</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">地图</div>
-                <div className="text-[9px] text-[#999] leading-tight">中国地图·世界地图·搜索定位</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_map')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_map_desc')}</div>
               </div>
               <span className="text-[10px] text-[#7c3aed] font-medium shrink-0">→</span>
             </div>
@@ -304,8 +325,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#b45309] bg-opacity-10 flex items-center justify-center text-sm shrink-0">🎰</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">彩票模拟器</div>
-                <div className="text-[9px] text-[#999] leading-tight">双色球·大乐透·TOTO</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_lottery')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_lottery_desc')}</div>
               </div>
               <span className="text-[10px] text-[#b45309] font-medium shrink-0">→</span>
             </div>
@@ -317,8 +338,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#b45309] bg-opacity-10 flex items-center justify-center text-sm shrink-0">🎨</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">高清壁纸库</div>
-                <div className="text-[9px] text-[#999] leading-tight">十大分类·电脑手机双版</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_wallpaper')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_wallpaper_desc')}</div>
               </div>
               <span className="text-[10px] text-[#b45309] font-medium shrink-0">→</span>
             </div>
@@ -330,8 +351,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#b45309] bg-opacity-10 flex items-center justify-center text-sm shrink-0">📜</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">唐诗三百首</div>
-                <div className="text-[9px] text-[#999] leading-tight">李白·杜甫·白居易·王维</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_poetry')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_poetry_desc')}</div>
               </div>
               <span className="text-[10px] text-[#b45309] font-medium shrink-0">→</span>
             </div>
@@ -343,8 +364,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#b45309] bg-opacity-10 flex items-center justify-center text-sm shrink-0">📚</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">四大名著</div>
-                <div className="text-[9px] text-[#999] leading-tight">水浒·三国·西游·红楼</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_classics')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_classics_desc')}</div>
               </div>
               <span className="text-[10px] text-[#b45309] font-medium shrink-0">→</span>
             </div>
@@ -356,8 +377,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#b45309] bg-opacity-10 flex items-center justify-center text-sm shrink-0">📖</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">成语故事</div>
-                <div className="text-[9px] text-[#999] leading-tight">三百经典·寓教于乐</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_idioms')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_idioms_desc')}</div>
               </div>
               <span className="text-[10px] text-[#b45309] font-medium shrink-0">→</span>
             </div>
@@ -369,8 +390,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#b45309] bg-opacity-10 flex items-center justify-center text-sm shrink-0">💬</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">谚语故事</div>
-                <div className="text-[9px] text-[#999] leading-tight">民间智慧·口口相传</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_proverbs')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_proverbs_desc')}</div>
               </div>
               <span className="text-[10px] text-[#b45309] font-medium shrink-0">→</span>
             </div>
@@ -382,8 +403,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-green-500 bg-opacity-10 flex items-center justify-center text-sm shrink-0">🌱</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">初中词汇与名著</div>
-                <div className="text-[9px] text-[#999] leading-tight">中考英语·1815词</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_eng_junior')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_eng_junior_desc')}</div>
               </div>
               <span className="text-[10px] text-[#16a34a] font-medium shrink-0">→</span>
             </div>
@@ -395,8 +416,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-amber-500 bg-opacity-10 flex items-center justify-center text-sm shrink-0">🌿</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">高中词汇与名著</div>
-                <div className="text-[9px] text-[#999] leading-tight">台湾学测·3754词</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_eng_senior')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_eng_senior_desc')}</div>
               </div>
               <span className="text-[10px] text-[#b45309] font-medium shrink-0">→</span>
             </div>
@@ -408,8 +429,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-[#444] bg-opacity-10 flex items-center justify-center text-sm shrink-0">🪖</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">民兵训练手册</div>
-                <div className="text-[9px] text-[#999] leading-tight">一九七六年版·十四章节</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_militia')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_militia_desc')}</div>
               </div>
               <span className="text-[10px] text-[#555] font-medium shrink-0">→</span>
             </div>
@@ -421,8 +442,8 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-lg bg-green-500 bg-opacity-10 flex items-center justify-center text-sm shrink-0">🏥</div>
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold text-[#1a1a1a]">新赤脚医生手册</div>
-                <div className="text-[9px] text-[#999] leading-tight">全民健康·二十五章节</div>
+                <div className="text-xs font-semibold text-[#1a1a1a]">{t('home.card_doctor')}</div>
+                <div className="text-[9px] text-[#999] leading-tight">{t('home.card_doctor_desc')}</div>
               </div>
               <span className="text-[10px] text-[#16a34a] font-medium shrink-0">→</span>
             </div>
@@ -442,9 +463,9 @@ export default function Home() {
           {GAMES.map((g, i) => (
             <Link key={g.slug} href={`/games/${g.slug}`}
               className="block bg-white border border-[#ece8e0] rounded-xl px-3 py-2.5 transition-all hover:border-[#c23531] hover:shadow-sm hover:-translate-y-0.5">
-              <div className="text-lg mb-0.5">{g.name.split(' ')[0]}</div>
-              <div className="font-semibold text-xs text-[#1a1a1a]">{g.name.split(' ').slice(1).join(' ')}</div>
-              <div className="text-[10px] text-[#aaa] mt-0.5">{g.desc}</div>
+              <div className="text-lg mb-0.5">{(lang === 'en' ? (EN_GAMES[g.slug] || g) : g).name.split(' ')[0]}</div>
+              <div className="font-semibold text-xs text-[#1a1a1a]">{(lang === 'en' ? (EN_GAMES[g.slug] || g) : g).name.split(' ').slice(1).join(' ')}</div>
+              <div className="text-[10px] text-[#aaa] mt-0.5">{(lang === 'en' ? (EN_GAMES[g.slug] || g) : g).desc}</div>
             </Link>
           ))}
         </div>

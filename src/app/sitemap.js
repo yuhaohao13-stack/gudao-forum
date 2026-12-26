@@ -107,6 +107,20 @@ const STATIC_ROUTES = [
   { url: `${BASE}/lottery`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
 ]
 
+// 静态页生成中/英两条 URL + hreflang alternate（英文版 /en 前缀）
+function withAlternates(routes) {
+  const out = []
+  for (const r of routes) {
+    const path = r.url.replace(BASE, '')
+    const zhUrl = r.url
+    const enUrl = BASE + '/en' + (path || '')
+    const languages = { 'zh-CN': zhUrl, en: enUrl, 'x-default': zhUrl }
+    out.push({ ...r, alternates: { languages } })
+    out.push({ ...r, url: enUrl, alternates: { languages } })
+  }
+  return out
+}
+
 export default async function sitemap() {
   let dynamicRoutes = []
   try {
@@ -193,5 +207,5 @@ export default async function sitemap() {
   // 原因：与维修主题无关的批量数据页，Google 判为低质，拖累整站信任度。
   // 栏目页（/poetry /idioms /proverbs /classics）仍在 STATIC_ROUTES 里，站点结构不变；
   // 详情页保持可访问、可被内链发现，只是不再主动提交。若要彻底不收录，再给详情页加 noindex。
-  return [...STATIC_ROUTES, ...dynamicRoutes]
+  return [...withAlternates(STATIC_ROUTES), ...dynamicRoutes]
 }

@@ -1,7 +1,8 @@
+import { localizeMetadata } from '@/lib/i18n-meta'
 import Link from 'next/link'
 import SharePost from '@/components/SharePost'
 
-export const metadata = {
+const zhMeta = {
   title: 'Crazy维修 图纸库 — 离线图纸库（126 个加密图纸包 / 约 138GB）',
   description: 'Crazy维修图纸库：138GB 离线维修图纸库，126 个加密图纸包 — 点位图、原理图 PDF、高清图、维修彩图、BIOS/EC。一机一码，终身使用 + 终身免费更新。',
   openGraph: {
@@ -14,6 +15,10 @@ export const metadata = {
     images: [{ url: 'https://www.gudaoforum.com/videos/schematic-intro-cn-poster.jpg' }],
   },
   twitter: { card: 'summary_large_image', title: 'Crazy维修 图纸库 — 138GB 离线维修图纸库', description: '126 个加密图纸包 · 点位图·原理图·高清图·维修彩图', images: ['https://www.gudaoforum.com/videos/schematic-intro-cn-poster.jpg'] },
+}
+
+export async function generateMetadata() {
+  return localizeMetadata(zhMeta, '/schematic')
 }
 
 const S = {

@@ -7,59 +7,63 @@ import Footer from '@/components/Footer'
 import DonateOverlay from '@/components/DonateOverlay'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import FloatingButtons from '@/components/FloatingButtons'
+import { ROOT_META, SITE_BASE, alternateUrls, resolveLangAndRedirect, getSiteLang } from '@/lib/i18n-meta'
 
-export const metadata = {
-  metadataBase: new URL('https://www.gudaoforum.com'),
-  title: {
-    default: '古道论坛 | 国际中文社区 · 以文会友 · 在线聊天',
-    template: '%s — 古道论坛 | 国际中文社区',
-  },
-  description: '古道论坛是面向全球华人的国际中文社区与在线聊天室。以文会友，以友辅仁。中文论坛推荐、海外华人社区、自由交流、畅聊生活科技文化。免费注册即刻加入，与万千华人共筑温暖的精神家园。',
-  manifest: '/manifest.json',
-  appleWebApp: { capable: true, statusBarStyle: 'default', title: '古道论坛' },
-  keywords: ['古道论坛', '国际中文社区', '中文聊天室', '华人论坛', '中国文化', '以文会友', '中文社区', '海外华人', '中文论坛推荐', 'Chinese Forum', 'Chinese Community', '中文交流平台', '华人聊天室', '在线聊天', '聊天交友', '中文社交平台', 'free Chinese forum', 'Chinese chat room', 'online community', 'gudaoforum', '唐诗三百首', '四大名著', '成语故事', '谚语故事', '高清壁纸', '彩票模拟器', '中华传统文化', '古典文学', '海外华人论坛推荐', '免费中文社区', '全球华人社区', '中文论坛注册', '华人交友', '中文社区论坛', 'best Chinese forum', 'global Chinese community', 'Chinese culture forum', '海外华人聊天', '中文社交媒体'],
-  openGraph: {
-    title: '古道论坛 | 国际中文社区 · 以文会友 · 在线聊天',
-    description: '以文会友，以友辅仁 —— 面向全球华人的国际中文社区与在线聊天室。论坛讨论、文化分享、自由交流，弘扬中华文化，连接你我他。',
-    url: 'https://www.gudaoforum.com',
-    siteName: '古道论坛',
-    type: 'website',
-    locale: 'zh_CN',
-    images: [
-      {
-        url: 'https://www.gudaoforum.com/icons/icon-192.png',
-        width: 192,
-        height: 192,
-        alt: '古道论坛',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '古道论坛 | 国际中文社区 · 以文会友 · 在线聊天',
-    description: '面向全球华人的国际中文社区与在线聊天室。以文会友，以友辅仁。免费注册，即刻加入。',
-    images: ['https://www.gudaoforum.com/icons/icon-192.png'],
-  },
-  robots: { index: true, follow: true },
-  verification: { google: '-S_PJiPjqohBHyP8xATwcVEFDTFTHRba1e4i16Cmk-E' },
+// 按语言输出中/英 metadata + canonical + hreflang（子路由有自己的 metadata 会覆盖）
+export async function generateMetadata() {
+  const { lang } = await getSiteLang()
+  const en = lang === 'en'
+  const M = ROOT_META[lang]
+  const urls = alternateUrls('/')
+  return {
+    metadataBase: new URL(SITE_BASE),
+    title: { default: M.title, template: M.template },
+    description: M.description,
+    manifest: '/manifest.json',
+    appleWebApp: { capable: true, statusBarStyle: 'default', title: en ? 'Gudao Forum' : '古道论坛' },
+    keywords: M.keywords.split(','),
+    openGraph: {
+      title: M.ogTitle,
+      description: M.ogDesc,
+      url: urls.en + '/',
+      siteName: M.siteName,
+      type: 'website',
+      locale: M.locale,
+      images: [{ url: SITE_BASE + '/icons/icon-192.png', width: 192, height: 192, alt: en ? 'Gudao Forum' : '古道论坛' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: M.ogTitle,
+      description: M.ogDesc,
+      images: [SITE_BASE + '/icons/icon-192.png'],
+    },
+    robots: { index: true, follow: true },
+    verification: { google: '-S_PJiPjqohBHyP8xATwcVEFDTFTHRba1e4i16Cmk-E' },
+    alternates: { canonical: en ? urls.en : urls.zh, languages: urls.languages },
+  }
 }
 
 export const viewport = 'width=device-width, initial-scale=1, maximum-scale=1'
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // 语言路由：cookie 手动选择 > IP 国家（非 CN → /en）> zh；带 hreflang 需要的 path
+  const { lang } = await resolveLangAndRedirect()
+  const en = lang === 'en'
+  const M = ROOT_META[lang]
+
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: '古道论坛',
-    alternateName: ['Gudao Forum', 'Gudao Community'],
-    url: 'https://www.gudaoforum.com',
-    description: '面向全球华人的国际中文社区与在线聊天室。以文会友，以友辅仁，弘扬中华文化，畅聊生活科技。免费注册，即刻加入全球华人社区。',
-    inLanguage: 'zh-CN',
+    name: en ? 'Gudao Forum' : '古道论坛',
+    alternateName: en ? ['Gudao Forum', '古道论坛'] : ['Gudao Forum', 'Gudao Community'],
+    url: SITE_BASE,
+    description: M.description,
+    inLanguage: en ? 'en' : 'zh-CN',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: 'https://www.gudaoforum.com/search?q={search_term_string}',
+        urlTemplate: SITE_BASE + '/search?q={search_term_string}',
       },
       'query-input': 'required name=search_term_string',
     },
@@ -68,17 +72,19 @@ export default function RootLayout({ children }) {
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: '古道论坛',
-    url: 'https://www.gudaoforum.com',
-    description: '面向全球华人的国际中文社区。论坛讨论、在线聊天、文化交流。',
+    name: en ? 'Gudao Forum' : '古道论坛',
+    url: SITE_BASE,
+    description: en
+      ? 'International Chinese community with an English edition: forum discussion, classic literature, free tools and repair schematics.'
+      : '面向全球华人的国际中文社区。论坛讨论、在线聊天、文化交流。',
     foundingDate: '2026',
     areaServed: { '@type': 'Continent', name: 'Asia' },
-    inLanguage: 'zh-CN',
+    inLanguage: en ? 'en' : 'zh-CN',
     isAccessibleForFree: true,
     hasPart: [
       {
         '@type': 'WebApplication',
-        name: '古道论坛聊天室',
+        name: en ? 'Gudao Forum Chat' : '古道论坛聊天室',
         applicationCategory: 'CommunicationApplication',
         operatingSystem: 'All',
       },
@@ -89,22 +95,22 @@ export default function RootLayout({ children }) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '古道论坛', item: 'https://www.gudaoforum.com' },
-      { '@type': 'ListItem', position: 2, name: '聊天室', item: 'https://www.gudaoforum.com/chat' },
-      { '@type': 'ListItem', position: 3, name: '论坛板块', item: 'https://www.gudaoforum.com/c' },
+      { '@type': 'ListItem', position: 1, name: en ? 'Gudao Forum' : '古道论坛', item: SITE_BASE },
+      { '@type': 'ListItem', position: 2, name: en ? 'Chat' : '聊天室', item: SITE_BASE + '/chat' },
+      { '@type': 'ListItem', position: 3, name: en ? 'Forum' : '论坛板块', item: SITE_BASE + '/c' },
     ],
   }
 
   return (
-    <html lang="zh-CN">
+    <html lang={en ? 'en' : 'zh-CN'}>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
         <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#fafaf9" />
-        <link rel="sitemap" type="application/xml" title="古道论坛Sitemap" href="/sitemap.xml" />
-        <meta name="baidu-site-verification" content="codeva-WBaVRBwJzY" />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+        {!en && <meta name="baidu-site-verification" content="codeva-WBaVRBwJzY" />}
         <meta name="build-version" content="v3-refined2" />
         <script
           type="application/ld+json"
@@ -118,8 +124,9 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
-        {/* 百度搜索自动推送 */}
-        <script dangerouslySetInnerHTML={{ __html: `
+        {/* 百度搜索自动推送（只在中文页） */}
+        {!en && (
+          <script dangerouslySetInnerHTML={{ __html: `
 (function(){
     var bp = document.createElement('script');
     var curProtocol = window.location.protocol.split(':')[0];
@@ -133,8 +140,10 @@ export default function RootLayout({ children }) {
     s.parentNode.insertBefore(bp, s);
 })();
         `}} />
-        {/* 头条搜索自动推送 */}
-        <script dangerouslySetInnerHTML={{ __html: `
+        )}
+        {/* 头条搜索自动推送（只在中文页） */}
+        {!en && (
+          <script dangerouslySetInnerHTML={{ __html: `
 (function(){
 var el = document.createElement("script");
 el.src = "https://lf1-cdn-tos.bytegoofy.com/goofy/ttzz/push.js?bd3020e0e17d6dc37071942fb2c9b17cddf52c09f976b092fa68baaa03c160ac45f9b46c8c41e6235de98982cdddb9785e566c8c06b0b36aec55fccc04fff972a6c09517809143b97aad1198018b8352";
@@ -143,12 +152,13 @@ var s = document.getElementsByTagName("script")[0];
 s.parentNode.insertBefore(el, s);
 })();
         `}} />
+        )}
       </head>
       <body className="min-h-screen flex flex-col bg-[#fafaf9] text-[#1a1a1a] overflow-x-hidden">
         <ErrorBoundary>
           <DonateOverlay />
+          <LanguageProvider initialLang={lang}>
           <FloatingButtons />
-          <LanguageProvider>
           <AuthProvider>
             <Header />
             <main className="flex-1 w-full px-4 py-5 sm:py-6 sm:max-w-4xl sm:mx-auto">
