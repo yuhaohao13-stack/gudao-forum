@@ -135,7 +135,7 @@ export default function ThreadDetail({ initial }) {
         if (data.content !== undefined) {
           setContent(data.content)
           setView('full')
-          supabase.from('replies').select('*, profiles(username, display_name)').eq('thread_id', id).order('created_at')
+          supabase.from('replies').select('*, profiles(username, display_name), content_en').eq('thread_id', id).order('created_at')
             .then(({ data: r }) => { if (r && !cancelled) setReplies(r) })
         }
       } catch (e) {
@@ -170,7 +170,7 @@ export default function ThreadDetail({ initial }) {
     const { error: err } = await supabase.from('replies').insert({ thread_id: id, content: replyContent.trim(), author_id: user.id })
     if (err) { setError(err.message) } else {
       await supabase.from('threads').update({ reply_count: replies.length + 1 }).eq('id', id)
-      const { data: r } = await supabase.from('replies').select('*, profiles(username, display_name)').eq('thread_id', id).order('created_at')
+      const { data: r } = await supabase.from('replies').select('*, profiles(username, display_name), content_en').eq('thread_id', id).order('created_at')
       // 与 SSR 传入的回复形状保持一致（profiles → author）
       setReplies((r || []).map(x => ({
         id: x.id, author_id: x.author_id, content: x.content, is_deleted: x.is_deleted,

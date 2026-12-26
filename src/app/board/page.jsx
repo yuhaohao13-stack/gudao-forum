@@ -8,6 +8,7 @@ import { useAuth } from '@/components/AuthProvider'
 import { canViewTech, TECH_CATEGORY_SLUG } from '@/lib/member'
 import { Clock, Flame, FileText, MessageCircle, Eye, Megaphone, Monitor, Flower2, Package, BookOpen, ArrowRight, ChevronLeft, ChevronRight, Search } from 'lucide-react'
 import Breadcrumb from '@/components/Breadcrumb'
+import { useLanguage } from '@/lib/LanguageContext'
 
 const PAGE_SIZE = 10
 
@@ -21,6 +22,8 @@ const CAT_ICONS = {
 }
 
 export default function BoardPage() {
+  const { lang } = useLanguage()
+  const pickTitle = (x) => (lang === 'en' && x && x.title_en) ? x.title_en : (x && x.title) || ''
   const { user, profile } = useAuth()
   const [categories, setCategories] = useState([])
   const [stats, setStats] = useState({})
@@ -34,7 +37,7 @@ export default function BoardPage() {
 
   const fetchData = useCallback(async () => {
     // 板块
-    const { data: cats } = await supabase.from('categories').select('*').order('sort_order')
+    const { data: cats } = await supabase.from('categories').select('*, name_en').order('sort_order')
     const sorted = cats || []
     const annIdx = sorted.findIndex(c => c.slug === 'announcements')
     if (annIdx > 0) { const [a] = sorted.splice(annIdx, 1); sorted.unshift(a) }
@@ -43,21 +46,21 @@ export default function BoardPage() {
     // 统计
     const statMap = {}
     for (const c of sorted) {
-      const { count: pc } = await supabase.from('threads').select('id', { count: 'exact', head: true }).eq('category_id', c.id)
+      const { count: pc } = await supabase.from('threads').select('id, title_en', { count: 'exact', head: true }).eq('category_id', c.id)
       statMap[c.id] = { posts: pc || 0 }
     }
     setStats(statMap)
 
     // 帖子总数（排除公告板块）
     const aid = sorted.find(c => c.slug === 'announcements')?.id
-    let countQ = supabase.from('threads').select('id', { count: 'exact', head: true })
+    let countQ = supabase.from('threads').select('id, title_en', { count: 'exact', head: true })
     if (aid) countQ = countQ.neq('category_id', aid)
     const { count } = await countQ
     setTotalCount(count || 0)
 
     // 当前页
     const from_ = (page - 1) * PAGE_SIZE
-    let q = supabase.from('threads').select('id, title, category_id, author_id, created_at, updated_at, reply_count, view_count, is_pinned, brand, fault, profiles(username, display_name), categories!inner(name, slug)')
+    let q = supabase.from('threads').select('id, title, category_id, author_id, created_at, updated_at, reply_count, view_count, is_pinned, brand, fault, profiles(username, display_name), categories!inner(name, slug), title_en')
     if (aid) q = q.neq('category_id', aid)
     const { data } = await q
       .order('is_pinned', { ascending: false })
@@ -156,7 +159,7 @@ export default function BoardPage() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <h3 className={`font-medium text-sm truncate leading-snug ${isTechLocked ? 'text-[#999]' : 'text-[#1a1a1a]'}`}>
-                      {isTechPost && <span className="mr-1">🔒</span>}{t.title}
+                      {isTechPost && <span className="mr-1">🔒</span>}{pickTitle(t)}
                     </h3>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-[11px] text-[#bbb]">
                       <span className="text-[#888]">{t.profiles?.display_name || t.profiles?.username}</span>

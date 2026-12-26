@@ -64,6 +64,7 @@ const GAMES = [
 
 export default function Home() {
   const { t, lang } = useLanguage()
+  const pickTitle = (x) => (lang === 'en' && x && x.title_en) ? x.title_en : (x && x.title) || ''
   const { user, profile } = useAuth()
   const [categories, setCategories] = useState([])
   const [announcements, setAnnouncements] = useState([])
@@ -75,7 +76,7 @@ export default function Home() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const { data: cats } = await supabase.from('categories').select('*').order('sort_order')
+      const { data: cats } = await supabase.from('categories').select('*, name_en').order('sort_order')
       const sorted = cats || []
       const annIdx = sorted.findIndex(c => c.slug === 'announcements')
       if (annIdx > 0) { const [a] = sorted.splice(annIdx, 1); sorted.unshift(a) }
@@ -84,18 +85,18 @@ export default function Home() {
       const annCat = sorted.find(c => c.slug === 'announcements')
       if (annCat) {
         // 只显示置顶帖（与板块页一致）
-        const { data: a } = await supabase.from('threads').select('id, title, created_at, profiles(username, display_name)').eq('category_id', annCat.id).eq('is_pinned', true).order('pin_order', { ascending: true, nullsFirst: false }).order('created_at', { ascending: false }).limit(5)
+        const { data: a } = await supabase.from('threads').select('id, title, created_at, profiles(username, display_name), title_en').eq('category_id', annCat.id).eq('is_pinned', true).order('pin_order', { ascending: true, nullsFirst: false }).order('created_at', { ascending: false }).limit(5)
         setAnnouncements(a || [])
       }
 
       const aid = annCat?.id
-      let rq = supabase.from('threads').select('id, title, category_id, author_id, created_at, updated_at, reply_count, view_count, is_pinned, brand, fault, profiles(username, display_name), categories(name, slug)')
+      let rq = supabase.from('threads').select('id, title, category_id, author_id, created_at, updated_at, reply_count, view_count, is_pinned, brand, fault, profiles(username, display_name), categories(name, slug), title_en')
       if (aid) rq = rq.neq('category_id', aid)
 
 
-      const { count: pc } = await supabase.from('threads').select('id', { count: 'exact', head: true })
+      const { count: pc } = await supabase.from('threads').select('id, title_en', { count: 'exact', head: true })
       setTotalPosts(pc || 0)
-      const { data: v } = await supabase.from('threads').select('view_count')
+      const { data: v } = await supabase.from('threads').select('view_count, title_en')
       setTotalViews((v || []).reduce((s, t) => s + (t.view_count || 0), 0))
       const { count: uc } = await supabase.from('profiles').select('id', { count: 'exact', head: true })
       setTotalUsers(displayMemberCount(uc || 0))
@@ -172,7 +173,7 @@ export default function Home() {
                 <Link key={t.id} href={`/t/${t.id}`}
                   className={`flex items-center gap-2 px-3 py-2.5 hover:bg-[#fafafa] transition-colors ${i > 0 ? `anim-delay-${i}` : ''}`}>
                   <Pin size={14} className="text-[#b8860b] shrink-0 inline-block" />
-                  <span className="text-sm font-medium text-[#1a1a1a] truncate">{t.title}</span>
+                  <span className="text-sm font-medium text-[#1a1a1a] truncate">{pickTitle(t)}</span>
                   <span className="ml-auto text-xs text-[#bbb] shrink-0">{new Date(t.created_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'zh-CN', { month: 'short', day: 'numeric' })}</span>
                 </Link>
               ))}

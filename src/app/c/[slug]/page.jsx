@@ -29,7 +29,7 @@ export default function CategoryPage() {
   const supabase = createClient()
 
   const fetchData = useCallback(async () => {
-    const { data: cat } = await supabase.from('categories').select('*').eq('slug', slug).single()
+    const { data: cat } = await supabase.from('categories').select('*, name_en').eq('slug', slug).single()
     setCategory(cat)
     if (!cat) return
 

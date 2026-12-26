@@ -27,7 +27,7 @@ export default function AdminPage() {
     if (profile?.role !== 'admin') return
     loadThreads()
     supabase.from('profiles').select('*').order('created_at', { ascending: false }).then(({ data }) => setUsers(data || []))
-    supabase.from('categories').select('id, slug').eq('slug', 'announcements').maybeSingle().then(({ data }) => { if (data) { setAnnCatId(data.id); loadAnnList(data.id) } })
+    supabase.from('categories').select('id, slug, name_en').eq('slug', 'announcements').maybeSingle().then(({ data }) => { if (data) { setAnnCatId(data.id); loadAnnList(data.id) } })
     supabase.from('donations').select('*, profiles!inner(username, display_name)').order('created_at', { ascending: false }).limit(100).then(({ data }) => setDonations(data || [])).catch(() => {})
   }, [profile])
 
@@ -48,7 +48,7 @@ export default function AdminPage() {
   }
 
   const loadAnnList = async (catId) => {
-    const { data } = await supabase.from('threads').select('id, title, created_at, is_pinned, pin_order, profiles(username, display_name)').eq('category_id', catId).order('pin_order', { ascending: true, nullsFirst: false }).order('created_at', { ascending: false }).limit(200)
+    const { data } = await supabase.from('threads').select('id, title, created_at, is_pinned, pin_order, profiles(username, display_name), title_en').eq('category_id', catId).order('pin_order', { ascending: true, nullsFirst: false }).order('created_at', { ascending: false }).limit(200)
     setAnnList(data || [])
   }
   const addAnnounce = async () => {

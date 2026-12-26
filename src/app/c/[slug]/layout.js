@@ -10,7 +10,7 @@ async function getCategory(slug) {
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       { auth: { persistSession: false, autoRefreshToken: false } }
     )
-    const { data } = await supabase.from('categories').select('id, name, slug, icon').eq('slug', slug).maybeSingle()
+    const { data } = await supabase.from('categories').select('id, name, slug, icon, name_en').eq('slug', slug).maybeSingle()
     return data
   } catch (e) {
     return null

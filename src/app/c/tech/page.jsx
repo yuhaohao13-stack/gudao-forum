@@ -36,10 +36,10 @@ function sb() {
 
 async function getData(q, sort) {
   const supabase = sb()
-  const { data: cat } = await supabase.from('categories').select('id').eq('slug', TECH_SLUG).maybeSingle()
+  const { data: cat } = await supabase.from('categories').select('id, name_en').eq('slug', TECH_SLUG).maybeSingle()
   if (!cat) return { total: 0, brandCounts: {}, threads: [] }
 
-  const { data: all } = await supabase.from('threads').select('brand').eq('category_id', cat.id)
+  const { data: all } = await supabase.from('threads').select('brand, title_en').eq('category_id', cat.id)
   const brandCounts = {}
   for (const t of all || []) if (t.brand) brandCounts[t.brand] = (brandCounts[t.brand] || 0) + 1
 

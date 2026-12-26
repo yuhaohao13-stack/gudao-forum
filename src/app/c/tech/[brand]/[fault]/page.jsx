@@ -20,10 +20,10 @@ function sb() {
 
 async function getData(brandVal, faultName, q, sort, page) {
   const supabase = sb()
-  const { data: cat } = await supabase.from('categories').select('id').eq('slug', TECH_SLUG).maybeSingle()
+  const { data: cat } = await supabase.from('categories').select('id, name_en').eq('slug', TECH_SLUG).maybeSingle()
   if (!cat) return { total: 0, threads: [] }
 
-  let countQ = supabase.from('threads').select('id', { count: 'exact', head: true })
+  let countQ = supabase.from('threads').select('id, title_en', { count: 'exact', head: true })
     .eq('category_id', cat.id).eq('brand', brandVal).eq('fault', faultName)
   if (q) countQ = countQ.or(`title.ilike.%${q}%`)
   const { count } = await countQ

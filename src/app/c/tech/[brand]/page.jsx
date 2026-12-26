@@ -21,9 +21,9 @@ function sb() {
 
 async function getFaults(brandVal) {
   const supabase = sb()
-  const { data: cat } = await supabase.from('categories').select('id').eq('slug', TECH_SLUG).maybeSingle()
+  const { data: cat } = await supabase.from('categories').select('id, name_en').eq('slug', TECH_SLUG).maybeSingle()
   if (!cat) return { total: 0, faults: [] }
-  const { data } = await supabase.from('threads').select('fault').eq('category_id', cat.id).eq('brand', brandVal)
+  const { data } = await supabase.from('threads').select('fault, title_en').eq('category_id', cat.id).eq('brand', brandVal)
   const list = data || []
   const counts = {}
   for (const t of list) if (t.fault) counts[t.fault] = (counts[t.fault] || 0) + 1

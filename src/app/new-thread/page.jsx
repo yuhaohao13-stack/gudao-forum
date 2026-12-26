@@ -17,7 +17,7 @@ export default function NewThreadPage() {
   const supabase = createClient(); const router = useRouter()
 
   useEffect(() => {
-    supabase.from('categories').select('*').order('sort_order').then(({ data }) => {
+    supabase.from('categories').select('*, name_en').order('sort_order').then(({ data }) => {
       let f = data || []; const isAdmin = profile?.role === 'admin' || profile?.role === 'moderator'
       if (!isAdmin) f = f.filter(c => c.slug !== 'announcements')
       setCategories(f)
