@@ -2,6 +2,7 @@ import './globals.css'
 import 'leaflet/dist/leaflet.css'
 import { AuthProvider } from '@/components/AuthProvider'
 import { LanguageProvider } from '@/lib/LanguageContext'
+import LangLinkFix from '@/components/LangLinkFix'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import DonateOverlay from '@/components/DonateOverlay'
@@ -158,6 +159,7 @@ s.parentNode.insertBefore(el, s);
         <ErrorBoundary>
           <DonateOverlay />
           <LanguageProvider initialLang={lang}>
+            <LangLinkFix />
           <FloatingButtons />
           <AuthProvider>
             <Header />
