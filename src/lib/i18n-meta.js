@@ -295,7 +295,8 @@ export async function resolveLangAndRedirect() {
   const country = countryFromIp((h.get('x-forwarded-for') || '').split(',')[0] || h.get('x-real-ip') || '')
   const geoEn = !isBot && !!country && country !== 'CN'
   const want = ck === 'en' ? 'en' : ck === 'zh' ? 'zh' : (geoEn ? 'en' : 'zh')
+  // /en 路径永远 200（SEO：爬虫/搜索引擎必须能直接拿到英文页，不能被 307 回中文）
+  // 只有非 /en 路径才按 cookie/geo 自动跳英文
   if (!enPath && want === 'en') redirect('/en' + (path === '/' ? '' : path) + search)
-  if (enPath && want === 'zh') redirect((path === '/' ? '/' : path) + search)
   return { lang: enPath ? 'en' : 'zh', path }
 }
