@@ -207,5 +207,5 @@ export default async function sitemap() {
   // 原因：与维修主题无关的批量数据页，Google 判为低质，拖累整站信任度。
   // 栏目页（/poetry /idioms /proverbs /classics）仍在 STATIC_ROUTES 里，站点结构不变；
   // 详情页保持可访问、可被内链发现，只是不再主动提交。若要彻底不收录，再给详情页加 noindex。
-  return [...withAlternates(STATIC_ROUTES), ...dynamicRoutes]
+  return [...withAlternates(STATIC_ROUTES), ...withAlternates(dynamicRoutes)]
 }

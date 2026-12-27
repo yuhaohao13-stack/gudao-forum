@@ -2,12 +2,12 @@ import Link from 'next/link'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import Breadcrumb from '@/components/Breadcrumb'
 import { BRAND_BY_KEY, TECH_FAULTS } from '@/lib/techBrands'
+import { localizeMetadata } from '@/lib/i18n-meta'
 import { ChevronLeft } from 'lucide-react'
 
 // 服务端渲染（SSR）：故障分类与篇数直接进 HTML
-// 2026-12-09：改 ISR（300s），品牌页无用户态，按路径缓存即可
-export const dynamic = 'force-static'
-export const revalidate = 300
+// 2026-12-27：改 force-dynamic —— metadata 需按请求语言（/en vs 中文）输出，静态预渲染会把中文标题缓存给 /en
+export const dynamic = 'force-dynamic'
 
 const TECH_SLUG = 'tech'
 
@@ -39,12 +39,19 @@ export async function generateMetadata({ params }) {
   const brandVal = BRAND_BY_KEY[brandKey] || brandKey
   if (!brandVal) return { title: '维修案例 - 古道论坛' }
   const { total } = await getFaults(brandVal)
-  return {
+  const route = `/c/tech/${encodeURIComponent(brandKey)}`
+  const zhMeta = {
     title: `${brandVal}维修案例_${total}篇故障分类 | 古道论坛`,
     description: `古道论坛${brandVal}维修案例${total}篇，按故障分类：不开机、屏幕、主板、电池、充电、信号、进水等。真实维修过程与解决方案。`,
     keywords: `${brandVal}维修,${brandVal}维修案例,${brandVal}不开机,${brandVal}换屏,手机维修案例,芯片级维修,古道论坛`,
     alternates: { canonical: `https://www.gudaoforum.com/c/tech/${encodeURIComponent(brandKey)}` },
   }
+  const enMeta = {
+    title: `${brandKey} Repair Cases — ${total} Fixes by Fault | Gudao Forum`,
+    description: `${total} real ${brandKey} repair cases organised by fault: no power, screen, motherboard, battery, charging, signal and water damage. Step-by-step chip-level repair notes.`,
+    keywords: `${brandKey} repair, ${brandKey} repair cases, ${brandKey} no power, ${brandKey} screen replacement, phone repair case, chip level repair, boardview, Gudao Forum`,
+  }
+  return localizeMetadata(zhMeta, route, enMeta)
 }
 
 export default async function TechBrandPage({ params }) {

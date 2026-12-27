@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import Breadcrumb from '@/components/Breadcrumb'
-import { BRAND_BY_KEY } from '@/lib/techBrands'
+import { BRAND_BY_KEY, TECH_FAULTS } from '@/lib/techBrands'
+import { localizeMetadata } from '@/lib/i18n-meta'
 import { ChevronLeft, ChevronRight, MessageCircle, Clock, Search } from 'lucide-react'
 
 // 服务端渲染（SSR）：案例列表直接进 HTML，三大引擎都能读到（原来客户端渲染 → 爬虫看到空列表）
@@ -46,12 +47,20 @@ export async function generateMetadata({ params }) {
   const faultName = decodeURIComponent(fault)
   const brandVal = BRAND_BY_KEY[brandKey] || brandKey
   const { total } = await getData(brandVal, faultName, '', 'latest', 1)
-  return {
+  const faultEn = TECH_FAULTS.find(f => f.name === faultName)?.en || faultName
+  const route = `/c/tech/${encodeURIComponent(brandKey)}/${encodeURIComponent(faultName)}`
+  const zhMeta = {
     title: `${brandVal} ${faultName}维修案例_${total}篇真实记录 | 古道论坛`,
     description: `古道论坛${brandVal}${faultName}维修案例${total}篇：真实维修过程、故障现象与解决方案。芯片级维修实战记录，持续更新。`,
     keywords: `${brandVal}${faultName}维修,${brandVal}维修案例,${faultName}维修,手机维修案例,芯片级维修,主板维修,古道论坛`,
     alternates: { canonical: `https://www.gudaoforum.com/c/tech/${encodeURIComponent(brandKey)}/${encodeURIComponent(faultName)}` },
   }
+  const enMeta = {
+    title: `${brandKey} ${faultEn} Repair Cases — ${total} Fixes | Gudao Forum`,
+    description: `${total} real ${brandKey} repair cases for ${faultEn.toLowerCase()}: symptoms, diagnosis and step-by-step chip-level repair solutions. Updated regularly.`,
+    keywords: `${brandKey} ${faultEn} repair, ${brandKey} repair cases, ${faultEn} fix, phone repair case, chip level repair, motherboard repair, boardview, Gudao Forum`,
+  }
+  return localizeMetadata(zhMeta, route, enMeta)
 }
 
 export default async function TechFaultCasesPage({ params, searchParams }) {

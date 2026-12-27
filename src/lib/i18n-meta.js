@@ -131,11 +131,111 @@ export const PAGE_EN = {
     description: 'Search Gudao Forum threads: repair cases, tech discussions, life and culture posts.',
     keywords: 'search forum, find threads, forum search',
   },
+  '/c/tech': {
+    title: 'Phone & Laptop Repair Cases by Brand — Chip-Level Repair | Gudao Forum',
+    description: 'Real phone and laptop repair cases: screen replacement, battery, motherboard, water damage, charging and no-power fixes, organised by brand and fault. Chip-level repair notes from Crazy Repair technicians.',
+    keywords: 'phone repair cases, motherboard repair, chip level repair, iPhone repair, Samsung repair, Huawei repair, Xiaomi repair, laptop repair, boardview',
+  },
+  '/books/doctor': {
+    title: 'Barefoot Doctor Manual — Online Book (780 pages) | Gudao Forum',
+    description: 'Read the classic Barefoot Doctor Manual online, free: a practical rural medical handbook in 780 pages.',
+    keywords: 'Barefoot Doctor Manual, rural medical handbook, Chinese medical book, online book',
+  },
+  '/books/militia': {
+    title: 'Militia Training Manual — Online Book (626 pages) | Gudao Forum',
+    description: 'Read the Militia Training Manual online, free: a 626-page practical training handbook.',
+    keywords: 'Militia Training Manual, training handbook, online book',
+  },
+  '/english/junior': {
+    title: 'Junior High English — Vocabulary & Graded Readers | Gudao Forum',
+    description: 'Free junior high English study resources: vocabulary lists and graded readers, readable online.',
+    keywords: 'junior high English, English vocabulary, graded readers, English learning',
+  },
+  '/english/junior/books': {
+    title: 'Junior High English Graded Readers | Gudao Forum',
+    description: 'Free graded English readers for junior high students, readable online.',
+    keywords: 'English graded readers, junior high English books, free English reading',
+  },
+  '/english/junior/vocab': {
+    title: 'Junior High English Vocabulary List | Gudao Forum',
+    description: 'Junior high English vocabulary list with meanings, free to study online.',
+    keywords: 'junior high English vocabulary, English word list, English study',
+  },
+  '/english/senior': {
+    title: 'Senior High English — Vocabulary & Graded Readers | Gudao Forum',
+    description: 'Free senior high English study resources: vocabulary lists and graded readers, readable online.',
+    keywords: 'senior high English, English vocabulary, graded readers, English learning',
+  },
+  '/english/senior/books': {
+    title: 'Senior High English Graded Readers | Gudao Forum',
+    description: 'Free graded English readers for senior high students, readable online.',
+    keywords: 'English graded readers, senior high English books, free English reading',
+  },
+  '/english/senior/vocab': {
+    title: 'Senior High English Vocabulary List | Gudao Forum',
+    description: 'Senior high English vocabulary list with meanings, free to study online.',
+    keywords: 'senior high English vocabulary, English word list, English study',
+  },
+  '/lottery': {
+    title: 'Lottery Simulator — Pick Numbers & Simulate Draws Free | Gudao Forum',
+    description: 'Free lottery simulator: pick numbers and simulate draws for fun. No money, no betting.',
+    keywords: 'lottery simulator, random number picker, draw simulator',
+  },
+  '/maps': {
+    title: 'Maps — China & World Map with IP Location | Gudao Forum',
+    description: 'Browse maps of China and the world, see your approximate IP location and explore provinces and countries.',
+    keywords: 'world map, China map, map lookup, IP location map',
+  },
+  '/maps/china': {
+    title: 'China Map — Browse Provinces & Cities | Gudao Forum',
+    description: 'Browse the map of China: provinces, cities and regions.',
+    keywords: 'China map, provinces map, China cities',
+  },
+  '/maps/world': {
+    title: 'World Map — Browse Countries Online | Gudao Forum',
+    description: 'Browse the world map: countries, regions and major cities.',
+    keywords: 'world map, countries map, world map online',
+  },
+  '/login': {
+    title: 'Log In | Gudao Forum',
+    description: 'Log in to Gudao Forum to post threads, reply and follow topics.',
+    keywords: 'login, Gudao Forum login',
+  },
+  '/register': {
+    title: 'Sign Up — Free Account | Gudao Forum',
+    description: 'Create a free Gudao Forum account to post, reply and chat with the community.',
+    keywords: 'register, sign up, free account, Gudao Forum',
+  },
+  '/new-thread': {
+    title: 'New Thread | Gudao Forum',
+    description: 'Start a new discussion thread on Gudao Forum.',
+    keywords: 'new thread, post, Gudao Forum',
+  },
+  '/profile': {
+    title: 'Profile | Gudao Forum',
+    description: 'Your Gudao Forum profile: posts, replies and settings.',
+    keywords: 'profile, Gudao Forum account',
+  },
+  '/messages': {
+    title: 'Messages | Gudao Forum',
+    description: 'Private messages on Gudao Forum.',
+    keywords: 'messages, private chat, Gudao Forum',
+  },
+  '/admin': {
+    title: 'Admin | Gudao Forum',
+    description: 'Gudao Forum administration.',
+    keywords: 'admin, Gudao Forum',
+  },
+  '/auth': {
+    title: 'Account | Gudao Forum',
+    description: 'Gudao Forum account.',
+    keywords: 'account, Gudao Forum',
+  },
 }
 
 // 统一把中文 metadata 按语言本地化：英文补英文 title/description/keywords + hreflang；
 // 中文原样返回，只补 hreflang/canonical。
-export async function localizeMetadata(zhMeta, route) {
+export async function localizeMetadata(zhMeta, route, enOverride) {
   const { lang } = await getSiteLang()
   const urls = alternateUrls(route)
   const base = zhMeta || {}
@@ -148,7 +248,7 @@ export async function localizeMetadata(zhMeta, route) {
     },
   }
   if (lang !== 'en') return zh
-  const en = PAGE_EN[route] || {}
+  const en = enOverride || PAGE_EN[route] || {}
   const title = en.title || ROOT_META.en.title
   const description = en.description || ROOT_META.en.description
   const keywords = en.keywords || ROOT_META.en.keywords

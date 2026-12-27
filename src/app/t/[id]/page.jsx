@@ -109,6 +109,8 @@ export async function generateMetadata({ params }) {
   const desc = cleanText(thread.content).slice(0, 140)
   const description = desc ? `${desc}${desc.length >= 140 ? '…' : ''} | 古道论坛华人社区` : '古道论坛华人社区帖子。以文会友，以友辅仁，免费注册即刻加入。'
   const canonical = `https://www.gudaoforum.com/t/${id}`
+  const canonicalEn = `https://www.gudaoforum.com/en/t/${id}`
+  const languages = { 'zh-CN': canonical, en: canonicalEn, 'x-default': canonical }
 
   // SEO：每帖自己的关键词（中文 + 英文，与维修站同一套规则）
   const TAG_EN = {
@@ -166,12 +168,12 @@ export async function generateMetadata({ params }) {
     title: { absolute: title },
     description,
     keywords,
-    alternates: { canonical },
+    alternates: { canonical: isEn ? canonicalEn : canonical, languages },
     openGraph: {
       title,
       description,
       type: 'article',
-      url: canonical,
+      url: isEn ? canonicalEn : canonical,
     },
   }
 }
