@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/components/AuthProvider'
+import { useLanguage } from '@/lib/LanguageContext'
 import { Crown, MessageCircle, Eye, Heart, Play, Trash2 } from 'lucide-react'
 import Breadcrumb from '@/components/Breadcrumb'
 import BookmarkButton from '@/components/BookmarkButton'
@@ -79,6 +80,8 @@ function renderContent(text) {
 }
 
 export default function ThreadDetail({ initial }) {
+  const { lang } = useLanguage()
+  const en = lang === 'en'
   const { thread, content: initialContent, replies: initialReplies, likeCount: initialLikeCount, view: initialView, lockReason: initialLockReason } = initial
   const id = thread.id
   const { user, profile } = useAuth()
@@ -188,13 +191,13 @@ export default function ThreadDetail({ initial }) {
     else { await supabase.from("thread_likes").insert({ thread_id: id, user_id: user.id }); setLiked(true); setLikeCount(c => c + 1) }
   }
 
-  const authorName = thread.author?.display_name || thread.author?.username || '匿名'
+  const authorName = thread.author?.display_name || thread.author?.username || (en ? 'Anonymous' : '匿名')
   const authorInitial = (authorName)[0] || '?'
   const isTech = thread.categories?.slug === TECH_CATEGORY_SLUG
   const parsed = isTech ? parseTechTitle(thread.title) : null
-  const crumbs = [{ label: '首页', href: '/' }, { label: '板块列表', href: '/board' }]
+  const crumbs = [{ label: en ? 'Home' : '首页', href: '/' }, { label: en ? 'Boards' : '板块列表', href: '/board' }]
   if (isTech && parsed) {
-    crumbs.push({ label: '维修案例', href: '/c/tech' })
+    crumbs.push({ label: en ? 'Repair Cases' : '维修案例', href: '/c/tech' })
     crumbs.push({ label: parsed.brandLabel, href: `/c/tech/${encodeURIComponent(parsed.brandEn)}` })
     crumbs.push({ label: parsed.faultLabel, href: `/c/tech/${encodeURIComponent(parsed.brandEn)}/${encodeURIComponent(parsed.faultShort)}` })
     crumbs.push({ label: thread.title.length > 20 ? thread.title.slice(0, 20) + '…' : thread.title })
@@ -211,7 +214,7 @@ export default function ThreadDetail({ initial }) {
 
       <article className="mt-4 card p-6 sm:p-8 anim-up">
         {(thread.author?.role === 'admin' || thread.author?.role === 'moderator') && (
-          <span className="tag mb-3 inline-block"><Crown size={14} className="inline-block align-text-bottom" /> 管理员</span>
+          <span className="tag mb-3 inline-block"><Crown size={14} className="inline-block align-text-bottom" /> {en ? 'Admin' : '管理员'}</span>
         )}
         <h1 className="text-xl sm:text-2xl font-bold text-[#1a1a1a] leading-snug">{thread.title}</h1>
         <div className="flex items-center gap-2 mt-3 text-sm text-[#aaa]">
@@ -233,25 +236,25 @@ export default function ThreadDetail({ initial }) {
                 <div className="text-[#444] leading-7 sm:leading-8 whitespace-pre-wrap text-sm sm:text-base font-mono opacity-90">
                   {renderContent(content)}
                 </div>
-                <div className="mt-2 text-[#bbb] text-xs select-none">… 摘录至此，完整案例仅限钻石会员</div>
+                <div className="mt-2 text-[#bbb] text-xs select-none">{en ? '… excerpt ends here — full case is for diamond members' : '… 摘录至此，完整案例仅限钻石会员'}</div>
                 <div className="my-6 h-px bg-[#f0f0f0]" />
               </>
             )}
             <div className="card p-8 text-center">
               <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🔒</div>
               <h2 className="text-lg font-bold text-[#1a1a1a] mb-2">
-                {lockReason === 'login' ? '🔒 请先登录' : '💎 需要升级会员'}
+                {lockReason === 'login' ? (en ? '🔒 Please sign in' : '🔒 请先登录') : (en ? '💎 Membership upgrade needed' : '💎 需要升级会员')}
               </h2>
               <p className="text-[#888] text-sm mb-6 max-w-xs mx-auto leading-relaxed">
                 {lockReason === 'login'
-                  ? '维修案例仅限钻石会员查看，请登录并升级钻石会员。'
-                  : '维修案例仅限钻石会员查看，升级钻石会员即可解锁全部内容。'}
+                  ? (en ? 'Repair cases are for diamond members. Please sign in and upgrade.' : '维修案例仅限钻石会员查看，请登录并升级钻石会员。')
+                  : (en ? 'Repair cases are for diamond members. Upgrade to unlock everything.' : '维修案例仅限钻石会员查看，升级钻石会员即可解锁全部内容。')}
               </p>
               <div className="flex flex-col items-center gap-3">
                 <a href={lockReason === 'login' ? '/login' : '/lottery/upgrade'}
                   className="inline-block px-6 py-2.5 rounded-lg text-sm font-bold text-white"
                   style={{ background: 'linear-gradient(135deg, #b45309, #d97706)' }}>
-                  {lockReason === 'login' ? '去登录' : '升级钻石会员'}
+                  {lockReason === 'login' ? (en ? 'Sign in' : '去登录') : (en ? 'Upgrade to diamond' : '升级钻石会员')}
                 </a>
                 {lockReason !== 'login' && (
                   <a href="/login" className="text-xs text-[#aaa] hover:text-[#888] transition-colors">已有账户？去登录</a>
@@ -270,8 +273,8 @@ export default function ThreadDetail({ initial }) {
                   <span className="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center">
                     <Play size={16} className="ml-0.5" />
                   </span>
-                  观看抖音维修视频
-                  <span className="text-xs font-normal opacity-75">点击跳转抖音 ›</span>
+                  {en ? 'Watch the Douyin repair video' : '观看抖音维修视频'}
+                  <span className="text-xs font-normal opacity-75">{en ? 'Open in Douyin ›' : '点击跳转抖音 ›'}</span>
                 </a>
               ) : null
             })()}
@@ -296,7 +299,7 @@ export default function ThreadDetail({ initial }) {
               <BookmarkButton threadId={thread.id} />
               <ShareButton title={thread.title} />
               <span className="stat"><MessageCircle size={14} className="inline-block align-text-bottom" /> {replies.length} 回复</span>
-              <span className="stat"><Eye size={14} className="inline-block align-text-bottom" /> {viewCount} 浏览</span>
+              <span className="stat"><Eye size={14} className="inline-block align-text-bottom" /> {viewCount} {en ? 'views' : '浏览'}</span>
             </div>
           </>
         )}
@@ -305,10 +308,10 @@ export default function ThreadDetail({ initial }) {
       {!isLocked && (
         <>
           <div className="mt-6 anim-up">
-            <h2 className="text-sm font-medium text-[#888] mb-4"><MessageCircle size={14} className="inline-block align-text-bottom" /> 全部回复<span className="font-normal text-[#bbb] ml-1">({replies.length})</span></h2>
+            <h2 className="text-sm font-medium text-[#888] mb-4"><MessageCircle size={14} className="inline-block align-text-bottom" />{en ? ' All replies' : ' 全部回复'}<span className="font-normal text-[#bbb] ml-1">({replies.length})</span></h2>
             <div className="space-y-3">
               {replies.length === 0 ? (
-                <div className="card p-8 text-center"><p className="text-[#bbb] text-sm">暂无回复，来坐沙发吧</p></div>
+                <div className="card p-8 text-center"><p className="text-[#bbb] text-sm">{en ? 'No replies yet — be the first.' : '暂无回复，来坐沙发吧'}</p></div>
               ) : replies.map((r, i) => (
                 <div key={r.id} className={`card p-4 sm:p-5 anim-scale ${i > 0 ? `anim-delay-${Math.min(i, 3)}` : ''}`}>
                   {r.is_deleted ? (
@@ -346,7 +349,7 @@ export default function ThreadDetail({ initial }) {
                 <span className="text-xs text-[#ccc]">以文会友，友善交流</span>
                 <button type="submit" disabled={sending || !replyContent.trim()}
                   className="btn-primary disabled:opacity-50"
-                >{sending ? '发送中...' : '发表回复'}</button>
+                >{sending ? (en ? 'Sending...' : '发送中...') : (en ? 'Post reply' : '发表回复')}</button>
               </div>
             </form>
           ) : (
