@@ -354,7 +354,7 @@ export default function ThreadDetail({ initial }) {
             </form>
           ) : (
             <div className="mt-6 card p-5 text-center">
-              <p className="text-[#aaa] text-sm"><Link href="/login" className="text-[#c23531] hover:underline">登录</Link> 后可以回复</p>
+              <p className="text-[#aaa] text-sm"><Link href="/login" className="text-[#c23531] hover:underline">{en ? 'Sign in' : '登录'}</Link> {en ? 'to reply' : '后可以回复'}</p>
             </div>
           )}
         </>
