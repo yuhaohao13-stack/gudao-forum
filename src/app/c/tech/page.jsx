@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import Breadcrumb from '@/components/Breadcrumb'
 import { headers } from 'next/headers'
-import { TECH_BRANDS } from '@/lib/techBrands'
+import { TECH_BRANDS, brandLabelEn, faultLabelEn } from '@/lib/techBrands'
 
 export const dynamic = 'force-dynamic'
 
@@ -148,8 +148,8 @@ export default async function TechBoardPage({ searchParams }) {
               <div className="min-w-0 flex-1">
                 <h3 className="font-medium text-sm text-[#1a1a1a] leading-snug">{(en && t.title_en) ? t.title_en : t.title}</h3>
                 <div className="flex items-center gap-2 text-xs text-[#bbb] mt-1 flex-wrap">
-                  {t.brand && <span className="px-1.5 py-0.5 rounded bg-[#f5f0e8] text-[#b45309]">{t.brand}</span>}
-                  {t.fault && <span className="px-1.5 py-0.5 rounded bg-[#f5f5f3] text-[#888]">{t.fault}</span>}
+                  {t.brand && <span className="px-1.5 py-0.5 rounded bg-[#f5f0e8] text-[#b45309]">{en ? brandLabelEn(t.brand) : t.brand}</span>}
+                  {t.fault && <span className="px-1.5 py-0.5 rounded bg-[#f5f5f3] text-[#888]">{en ? faultLabelEn(t.fault) : t.fault}</span>}
                   <span>{t.profiles?.display_name || t.profiles?.username || (en ? 'Anonymous' : '匿名')}</span>
                   <span>·</span>
                   <span><Clock size={11} className="inline-block align-text-bottom" /> {t.created_at ? new Date(t.created_at).toLocaleDateString(en ? 'en-US' : 'zh-CN') : ''}</span>

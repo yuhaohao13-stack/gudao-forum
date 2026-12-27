@@ -1,8 +1,9 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import Breadcrumb from '@/components/Breadcrumb'
 import { BRAND_BY_KEY, TECH_FAULTS } from '@/lib/techBrands'
-import { localizeMetadata } from '@/lib/i18n-meta'
+import { localizeMetadata, getSiteLang } from '@/lib/i18n-meta'
 import { ChevronLeft, ChevronRight, MessageCircle, Clock, Search } from 'lucide-react'
 
 // 服务端渲染（SSR）：案例列表直接进 HTML，三大引擎都能读到（原来客户端渲染 → 爬虫看到空列表）
@@ -26,14 +27,14 @@ async function getData(brandVal, faultName, q, sort, page) {
 
   let countQ = supabase.from('threads').select('id, title_en', { count: 'exact', head: true })
     .eq('category_id', cat.id).eq('brand', brandVal).eq('fault', faultName)
-  if (q) countQ = countQ.or(`title.ilike.%${q}%`)
+  if (q) countQ = countQ.or(`title.ilike.%${q}%,title_en.ilike.%${q}%`)
   const { count } = await countQ
 
   const from = (page - 1) * PAGE_SIZE
   let listQ = supabase.from('threads')
-    .select('id, title, created_at, reply_count, view_count, profiles(username, display_name)')
+    .select('id, title, title_en, created_at, reply_count, view_count, profiles(username, display_name)')
     .eq('category_id', cat.id).eq('brand', brandVal).eq('fault', faultName)
-  if (q) listQ = listQ.or(`title.ilike.%${q}%`)
+  if (q) listQ = listQ.or(`title.ilike.%${q}%,title_en.ilike.%${q}%`)
   const { data } = await listQ
     .order(sort === 'hot' ? 'view_count' : 'created_at', { ascending: false })
     .range(from, from + PAGE_SIZE - 1)
@@ -71,6 +72,12 @@ export default async function TechFaultCasesPage({ params, searchParams }) {
   const brandVal = BRAND_BY_KEY[brandKey] || brandKey
   if (!brandVal || !faultName) notFound()
 
+  const { lang } = await getSiteLang()
+  const en = lang === 'en'
+  const faultEn = TECH_FAULTS.find(f => f.name === faultName)?.en || faultName
+  const brandLabel = en ? brandKey : brandVal
+  const faultLabel = en ? faultEn : faultName
+
   const q = (sp.q || '').trim()
   const sort = sp.sort === 'hot' ? 'hot' : 'latest'
   const page = Math.max(1, parseInt(sp.page || '1', 10) || 1)
@@ -79,61 +86,77 @@ export default async function TechFaultCasesPage({ params, searchParams }) {
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
   const base = `/c/tech/${encodeURIComponent(brandKey)}/${encodeURIComponent(faultName)}`
 
+  const T = en ? {
+    home: 'Home', boards: 'Forums', cases: 'Repair Cases', back: 'Back to faults',
+    search: 'Search', clear: 'Clear', latest: 'Latest', hot: 'Hot',
+    empty: 'No cases here yet', prev: 'Previous', next: 'Next', anon: 'Anonymous',
+    count: `${total} cases${q ? ` (search: "${q}")` : ''}`,
+  } : {
+    home: '首页', boards: '板块列表', cases: '维修案例', back: '返回故障分类',
+    search: '搜索', clear: '清除', latest: '最新', hot: '🔥 热门',
+    empty: '这里还没有案例', prev: '上一页', next: '下一页', anon: '匿名',
+    count: `共 ${total} 篇${q ? `（搜索「${q}」结果）` : ''}`,
+  }
+
   return (
     <div className="anim-fade-in max-w-3xl mx-auto">
       <Breadcrumb crumbs={[
-        { label: '首页', href: '/' },
-        { label: '板块列表', href: '/board' },
-        { label: '维修案例', href: '/c/tech' },
-        { label: brandVal, href: `/c/tech/${encodeURIComponent(brandKey)}` },
-        { label: faultName },
+        { label: T.home, href: '/' },
+        { label: T.boards, href: '/board' },
+        { label: T.cases, href: '/c/tech' },
+        { label: brandLabel, href: `/c/tech/${encodeURIComponent(brandKey)}` },
+        { label: faultLabel },
       ]} />
 
       <div className="mb-5">
         <Link href={`/c/tech/${encodeURIComponent(brandKey)}`} className="text-xs text-[#b45309] hover:underline inline-flex items-center gap-1">
-          <ChevronLeft size={14} /> 返回故障分类
+          <ChevronLeft size={14} /> {T.back}
         </Link>
-        <h1 className="text-xl font-bold text-[#1a1a1a] mt-1">{brandVal} · {faultName} 维修案例</h1>
-        <p className="text-[#aaa] text-xs mt-0.5">共 {total} 篇{q ? `（搜索「${q}」结果）` : ''}</p>
+        <h1 className="text-xl font-bold text-[#1a1a1a] mt-1">
+          {en ? `${brandLabel} · ${faultLabel} Repair Cases` : `${brandLabel} · ${faultLabel} 维修案例`}
+        </h1>
+        <p className="text-[#aaa] text-xs mt-0.5">{T.count}</p>
       </div>
 
       {/* 搜索（普通表单，不依赖 JS，爬虫可跟） */}
       <form method="get" action={base} className="flex gap-2 mb-3">
         <div className="relative flex-1">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#bbb]" />
-          <input name="q" defaultValue={q} placeholder={`搜索${faultName}案例...`}
+          <input name="q" defaultValue={q} placeholder={en ? `Search ${faultLabel} cases...` : `搜索${faultLabel}案例...`}
             className="w-full bg-white border border-[#ece8e0] rounded-xl pl-9 pr-3 py-2.5 text-sm text-[#1a1a1a] placeholder-[#bbb] focus:outline-none focus:border-[#b45309]/50" />
         </div>
         <button type="submit" className="px-4 py-2.5 rounded-xl text-sm font-semibold text-white shrink-0"
-          style={{ background: 'linear-gradient(135deg, #b45309, #d97706)' }}>搜索</button>
-        {q && <Link href={base} className="px-3 py-2.5 rounded-xl text-sm text-[#888] bg-[#f5f0e8] shrink-0">清除</Link>}
+          style={{ background: 'linear-gradient(135deg, #b45309, #d97706)' }}>{T.search}</button>
+        {q && <Link href={base} className="px-3 py-2.5 rounded-xl text-sm text-[#888] bg-[#f5f0e8] shrink-0">{T.clear}</Link>}
       </form>
 
       <div className="flex items-center gap-2 mb-4">
         <Link href={`${base}?sort=latest${q ? `&q=${encodeURIComponent(q)}` : ''}`}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${sort === 'latest' ? 'text-white' : 'text-[#888] bg-white border border-[#ece8e0]'}`}
           style={sort === 'latest' ? { background: 'linear-gradient(135deg, #b45309, #d97706)' } : {}}>
-          <Clock size={12} className="inline-block align-text-bottom mr-1" />最新
+          <Clock size={12} className="inline-block align-text-bottom mr-1" />{T.latest}
         </Link>
         <Link href={`${base}?sort=hot${q ? `&q=${encodeURIComponent(q)}` : ''}`}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${sort === 'hot' ? 'text-white' : 'text-[#888] bg-white border border-[#ece8e0]'}`}
           style={sort === 'hot' ? { background: 'linear-gradient(135deg, #b45309, #d97706)' } : {}}>
-          🔥 热门
+          {T.hot}
         </Link>
       </div>
 
       <div className="card divide-y divide-[#f5f5f3]">
         {threads.length === 0 ? (
-          <div className="py-12 text-center"><p className="text-[#bbb] text-sm">这里还没有案例</p></div>
+          <div className="py-12 text-center"><p className="text-[#bbb] text-sm">{T.empty}</p></div>
         ) : threads.map((t, i) => (
           <Link key={t.id} href={`/t/${t.id}`} className={`thread-item block px-4 ${i === 0 ? 'pt-3' : ''} last:pb-3`}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <h3 className="font-medium text-sm text-[#1a1a1a] leading-snug">{t.title}</h3>
+                <h3 className="font-medium text-sm text-[#1a1a1a] leading-snug">
+                  {en ? (t.title_en || t.title) : t.title}
+                </h3>
                 <div className="flex items-center gap-2 text-xs text-[#bbb] mt-1">
-                  <span>{t.profiles?.display_name || t.profiles?.username || '匿名'}</span>
+                  <span>{t.profiles?.display_name || t.profiles?.username || T.anon}</span>
                   <span>·</span>
-                  <span><Clock size={11} className="inline-block align-text-bottom" /> {t.created_at ? new Date(t.created_at).toLocaleDateString('zh-CN') : ''}</span>
+                  <span><Clock size={11} className="inline-block align-text-bottom" /> {t.created_at ? new Date(t.created_at).toLocaleDateString(en ? 'en-US' : 'zh-CN') : ''}</span>
                 </div>
               </div>
               <div className="flex items-center gap-1 shrink-0 mt-1">
@@ -149,14 +172,14 @@ export default async function TechFaultCasesPage({ params, searchParams }) {
           {page > 1 && (
             <Link href={`${base}?page=${page - 1}${q ? `&q=${encodeURIComponent(q)}` : ''}&sort=${sort}`}
               className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#eee8dc] bg-white text-[#666] hover:bg-[#f5f5f3]">
-              <ChevronLeft size={14} className="inline-block align-text-bottom" /> 上一页
+              <ChevronLeft size={14} className="inline-block align-text-bottom" /> {T.prev}
             </Link>
           )}
           <span className="text-xs text-[#666]">{page} / {totalPages}</span>
           {page < totalPages && (
             <Link href={`${base}?page=${page + 1}${q ? `&q=${encodeURIComponent(q)}` : ''}&sort=${sort}`}
               className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#eee8dc] bg-white text-[#666] hover:bg-[#f5f5f3]">
-              下一页 <ChevronRight size={14} className="inline-block align-text-bottom" />
+              {T.next} <ChevronRight size={14} className="inline-block align-text-bottom" />
             </Link>
           )}
         </div>

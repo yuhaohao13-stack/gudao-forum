@@ -1,8 +1,9 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import Breadcrumb from '@/components/Breadcrumb'
 import { BRAND_BY_KEY, TECH_FAULTS } from '@/lib/techBrands'
-import { localizeMetadata } from '@/lib/i18n-meta'
+import { localizeMetadata, getSiteLang } from '@/lib/i18n-meta'
 import { ChevronLeft } from 'lucide-react'
 
 // 服务端渲染（SSR）：故障分类与篇数直接进 HTML
@@ -58,27 +59,43 @@ export default async function TechBrandPage({ params }) {
   const { brand } = await params
   const brandKey = decodeURIComponent(brand)
   const brandVal = BRAND_BY_KEY[brandKey] || brandKey
+  if (!brandVal) notFound()
   const { total, faults } = await getFaults(brandVal)
+
+  const { lang } = await getSiteLang()
+  const en = lang === 'en'
+  const brandLabel = en ? brandKey : brandVal
+  const T = en ? {
+    home: 'Home', boards: 'Forums', cases: 'Repair Cases', back: 'Back to brands',
+    heading: `${brandLabel} · Fault Categories`,
+    sub: `${total} repair cases — pick a fault type`,
+    empty: 'No cases for this brand yet', unit: 'cases',
+  } : {
+    home: '首页', boards: '板块列表', cases: '维修案例', back: '返回品牌列表',
+    heading: `${brandLabel} · 故障分类`,
+    sub: `共 ${total} 篇维修案例，选择故障类型查看`,
+    empty: '该品牌暂无案例', unit: '篇案例',
+  }
 
   return (
     <div className="anim-fade-in max-w-3xl mx-auto">
       <Breadcrumb crumbs={[
-        { label: '首页', href: '/' },
-        { label: '板块列表', href: '/board' },
-        { label: '维修案例', href: '/c/tech' },
-        { label: brandVal },
+        { label: T.home, href: '/' },
+        { label: T.boards, href: '/board' },
+        { label: T.cases, href: '/c/tech' },
+        { label: brandLabel },
       ]} />
 
       <div className="mb-5">
         <Link href="/c/tech" className="text-xs text-[#b45309] hover:underline inline-flex items-center gap-1">
-          <ChevronLeft size={14} /> 返回品牌列表
+          <ChevronLeft size={14} /> {T.back}
         </Link>
-        <h1 className="text-xl font-bold text-[#1a1a1a] mt-1">{brandVal} · 故障分类</h1>
-        <p className="text-[#aaa] text-xs mt-0.5">共 {total} 篇维修案例，选择故障类型查看</p>
+        <h1 className="text-xl font-bold text-[#1a1a1a] mt-1">{T.heading}</h1>
+        <p className="text-[#aaa] text-xs mt-0.5">{T.sub}</p>
       </div>
 
       {faults.length === 0 ? (
-        <div className="card py-12 text-center"><p className="text-[#bbb] text-sm">该品牌暂无案例</p></div>
+        <div className="card py-12 text-center"><p className="text-[#bbb] text-sm">{T.empty}</p></div>
       ) : (
         <div className="grid grid-cols-2 gap-2">
           {faults.map(f => (
@@ -87,8 +104,8 @@ export default async function TechBrandPage({ params }) {
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#f5f0e8] flex items-center justify-center text-lg shrink-0">{f.emoji}</div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-semibold text-sm text-[#1a1a1a]">{f.name}</div>
-                  <div className="text-[10px] text-[#aaa] mt-1">{f.count} 篇案例</div>
+                  <div className="font-semibold text-sm text-[#1a1a1a]">{en ? f.en : f.name}</div>
+                  <div className="text-[10px] text-[#aaa] mt-1">{f.count} {T.unit}</div>
                 </div>
               </div>
             </Link>

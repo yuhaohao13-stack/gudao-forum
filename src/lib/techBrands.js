@@ -90,3 +90,9 @@ export const TECH_FAULTS = [
   { name: '音频', en: 'Audio', emoji: '🔊' },
   { name: '其他', en: 'Other', emoji: '📦' },
 ]
+
+// 英文展示名（/en 页面用）
+export const BRAND_EN = Object.fromEntries(TECH_BRANDS.map(b => [b.brand, b.key]))
+export const FAULT_EN = Object.fromEntries(TECH_FAULTS.map(f => [f.name, f.en]))
+export function brandLabelEn(v) { return BRAND_EN[v] || v }
+export function faultLabelEn(v) { return FAULT_EN[v] || v }
