@@ -81,6 +81,9 @@ export async function middleware(request) {
   requestHeaders.set('x-site-search', request.nextUrl.search || '')
   requestHeaders.set('x-site-en', isEnPath ? '1' : '0')
 
+  // 私有页 noindex（GSC 2026-12-28：/login /register /profile /messages 要带 X-Robots-Tag noindex）
+  const isNoIndex = /^\/(login|register|profile|messages)(\/|$)/.test(basePath)
+
   // Supabase session 刷新（保持原有登录态逻辑）
   const sessionRes = await updateSession(request)
 
@@ -91,11 +94,13 @@ export async function middleware(request) {
     copySetCookies(sessionRes, res)
     res.headers.set('Content-Language', 'en')
     res.headers.set('Vary', 'Cookie, X-Forwarded-For')
+    if (isNoIndex) res.headers.set('X-Robots-Tag', 'noindex, follow')
     return res
   }
 
   const res = NextResponse.next({ request: { headers: requestHeaders } })
   copySetCookies(sessionRes, res)
+  if (isNoIndex) res.headers.set('X-Robots-Tag', 'noindex, follow')
   return res
 }
 
