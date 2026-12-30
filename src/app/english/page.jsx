@@ -4,26 +4,29 @@ import Seo from '@/components/Seo'
 import Link from 'next/link'
 import { ChevronRight, BookOpen, GraduationCap, Sparkles, Crown, BookMarked, BookText } from 'lucide-react'
 import Breadcrumb from '@/components/Breadcrumb'
+import { useLanguage } from '@/lib/LanguageContext'
 
 export default function EnglishPage() {
+  const { lang } = useLanguage()
+  const en = lang === 'en'
   return (
     <div className="max-w-xl mx-auto pb-12 animate-fade-in">
       <Breadcrumb crumbs={[
-        { label: '首页', href: '/' },
-        { label: '英语学习' },
+        { label: en ? 'Home' : '首页', href: '/' },
+        { label: en ? 'English Learning' : '英语学习' },
       ]} className="mb-3" />
 
       <div className="mb-6 px-1">
         <h1 className="text-xl font-bold text-[#1c1917] flex items-center gap-2">
           <GraduationCap className="w-6 h-6 text-[#b45309]" />
-          英语学习
+          {en ? 'English Learning' : '英语学习'}
         </h1>
         <p className="text-[12px] text-[#b0a898] mt-1 leading-relaxed">
-          中考词汇 · 高中词汇 · 英文书籍
+          {en ? 'Exam vocabulary · high-school vocabulary · English readers' : '中考词汇 · 高中词汇 · 英文书籍'}
         </p>
         <div className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 rounded-full text-[10px] text-[#b45309] border border-amber-200">
           <Crown className="w-3 h-3" />
-          黄金会员 · 全部解锁
+          {en ? 'Gold member · everything unlocked' : '黄金会员 · 全部解锁'}
         </div>
       </div>
 
@@ -33,7 +36,7 @@ export default function EnglishPage() {
           <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-green-50 to-emerald-50 border-b border-[#ece8e0]">
             <span className="text-xl">🌱</span>
             <div>
-              <h2 className="text-sm font-bold text-[#1c1917]">初中英语</h2>
+              <h2 className="text-sm font-bold text-[#1c1917]">{en ? 'Junior High English' : '初中英语'}</h2>
               <p className="text-[10px] text-[#b0a898]">Junior High School English</p>
             </div>
           </div>
@@ -45,9 +48,9 @@ export default function EnglishPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-semibold text-[#1c1917] group-hover:text-[#b45309] transition-colors">
-                  初中词汇与名著
+                  {en ? 'Junior high vocabulary & readers' : '初中词汇与名著'}
                 </div>
-                <div className="text-[10px] text-[#999]">中考词汇 · 名师推荐 · 学习资源</div>
+                <div className="text-[10px] text-[#999]">{en ? 'Exam vocabulary · teacher picks · study resources' : '中考词汇 · 名师推荐 · 学习资源'}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-[#ccc] group-hover:text-[#b45309] transition-all" />
             </div>
@@ -60,9 +63,9 @@ export default function EnglishPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-semibold text-[#1c1917] group-hover:text-[#b45309] transition-colors">
-                  英文书籍（初中）
+                  {en ? 'English readers (junior high)' : '英文书籍（初中）'}
                 </div>
-                <div className="text-[10px] text-[#999]">5本经典 · 鲁滨逊·汤姆索亚·绿野仙踪</div>
+                <div className="text-[10px] text-[#999]">{en ? '5 classics · Robinson Crusoe · Tom Sawyer · The Wizard of Oz' : '5本经典 · 鲁滨逊·汤姆索亚·绿野仙踪'}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-[#ccc] group-hover:text-[#b45309] transition-all" />
             </div>
@@ -74,7 +77,7 @@ export default function EnglishPage() {
           <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-amber-50 to-yellow-50 border-b border-[#ece8e0]">
             <span className="text-xl">🌿</span>
             <div>
-              <h2 className="text-sm font-bold text-[#1c1917]">高中英语</h2>
+              <h2 className="text-sm font-bold text-[#1c1917]">{en ? 'Senior High English' : '高中英语'}</h2>
               <p className="text-[10px] text-[#b0a898]">Senior High School English</p>
             </div>
           </div>
@@ -86,9 +89,9 @@ export default function EnglishPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-semibold text-[#1c1917] group-hover:text-[#b45309] transition-colors">
-                  高中词汇与名著
+                  {en ? 'Senior high vocabulary & readers' : '高中词汇与名著'}
                 </div>
-                <div className="text-[10px] text-[#999]">台湾学测词汇 · 名师推荐 · 学习资源</div>
+                <div className="text-[10px] text-[#999]">{en ? 'GSAT & AST vocabulary · teacher picks · study resources' : '台湾学测词汇 · 名师推荐 · 学习资源'}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-[#ccc] group-hover:text-[#b45309] transition-all" />
             </div>
@@ -101,9 +104,9 @@ export default function EnglishPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-semibold text-[#1c1917] group-hover:text-[#b45309] transition-colors">
-                  英文书籍（高中）
+                  {en ? 'English readers (senior high)' : '英文书籍（高中）'}
                 </div>
-                <div className="text-[10px] text-[#999]">5本经典 · 傲慢与偏见·白鲸记·圣诞颂歌</div>
+                <div className="text-[10px] text-[#999]">{en ? '5 classics · Pride and Prejudice · Moby-Dick · A Christmas Carol' : '5本经典 · 傲慢与偏见·白鲸记·圣诞颂歌'}</div>
               </div>
               <ChevronRight className="w-4 h-4 text-[#ccc] group-hover:text-[#b45309] transition-all" />
             </div>
@@ -119,14 +122,14 @@ export default function EnglishPage() {
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-sm font-bold text-[#1c1917] flex items-center gap-1.5 group-hover:text-[#b45309] transition-colors">
-                升级会员解锁全部内容
+                {en ? 'Upgrade to unlock everything' : '升级会员解锁全部内容'}
                 <Crown className="w-3.5 h-3.5 text-purple-600" />
               </h3>
               <p className="text-[11px] text-[#666] mt-1 leading-relaxed">
-                黄金会员 · 解锁全部英语学习内容
+                {en ? 'Gold membership · full access to all English learning content' : '黄金会员 · 解锁全部英语学习内容'}
               </p>
               <div className="inline-flex items-center gap-1 mt-2 text-[11px] font-medium text-[#b45309] group-hover:text-[#a04407] transition-colors">
-                了解会员权益 ›
+                {en ? 'See membership benefits ›' : '了解会员权益 ›'}
               </div>
             </div>
           </div>
@@ -134,7 +137,7 @@ export default function EnglishPage() {
       </Link>
 
       <div className="mt-4 px-1 text-center text-[10px] text-[#b0a898]">
-        💎 黄金/钻石会员可查看全部英语学习内容
+        {en ? '💎 Gold and Diamond members can view all English learning content' : '💎 黄金/钻石会员可查看全部英语学习内容'}
       </div>
 
       <style jsx>{`
