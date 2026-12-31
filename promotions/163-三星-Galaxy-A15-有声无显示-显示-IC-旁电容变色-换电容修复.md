@@ -18,3 +18,8 @@ post_index: 163
 ---
 
 *由古道论坛自动推广系统发布 · 2026*
+
+## 案例图片
+
+![A15 更换电容](https://www.gudaoforum.com/uploads/forum/threads/a15-20261231-01.jpg)
+![A15 显示 IC 旁电容](https://www.gudaoforum.com/uploads/forum/threads/a15-20261231-02.jpg)
