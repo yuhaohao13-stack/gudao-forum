@@ -18,3 +18,9 @@ post_index: 162
 ---
 
 *由古道论坛自动推广系统发布 · 2026*
+
+## 案例图片
+
+![A52 主板显示座损坏](https://www.gudaoforum.com/uploads/forum/threads/a52-20261231-01.jpg)
+![A52 维修过程](https://www.gudaoforum.com/uploads/forum/threads/a52-20261231-02.jpg)
+![A52 修复后](https://www.gudaoforum.com/uploads/forum/threads/a52-20261231-03.jpg)
