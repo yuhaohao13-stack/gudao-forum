@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { Bookmark } from 'lucide-react'
 import { useAuth } from '@/components/AuthProvider'
 
-export default function BookmarkButton({ threadId }) {
+export default function BookmarkButton({ threadId, en = false }) {
   const { user } = useAuth()
   const [bookmarked, setBookmarked] = useState(false)
 
@@ -33,7 +33,7 @@ export default function BookmarkButton({ threadId }) {
           ? 'text-[#b45309] bg-[#fef9ed] border border-[#f0dbb4]'
           : 'text-[#aaa] border border-[#f0f0f0] hover:text-[#b45309] hover:border-[#e0d0b0]'}`}>
       <Bookmark size={16} className={bookmarked ? 'fill-current inline-block align-text-bottom' : 'inline-block align-text-bottom'} />
-      <span>{bookmarked ? '已收藏' : '收藏'}</span>
+      <span>{bookmarked ? (en ? 'Bookmarked' : '已收藏') : (en ? 'Save' : '收藏')}</span>
     </button>
   )
 }

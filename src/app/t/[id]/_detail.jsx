@@ -202,7 +202,10 @@ export default function ThreadDetail({ initial }) {
     crumbs.push({ label: parsed.faultLabel, href: `/c/tech/${encodeURIComponent(parsed.brandEn)}/${encodeURIComponent(parsed.faultShort)}` })
     crumbs.push({ label: thread.title.length > 20 ? thread.title.slice(0, 20) + '…' : thread.title })
   } else {
-    crumbs.push({ label: thread.categories?.name || '板块', href: `/c/${thread.categories?.slug}` })
+    const catLabel = thread.categories?.slug === 'tech'
+      ? (en ? 'Repair Cases' : '维修案例')
+      : (thread.categories?.name || (en ? 'Forums' : '板块'))
+    crumbs.push({ label: catLabel, href: `/c/${thread.categories?.slug}` })
     crumbs.push({ label: thread.title.length > 20 ? thread.title.slice(0, 20) + '…' : thread.title })
   }
 
@@ -294,11 +297,11 @@ export default function ThreadDetail({ initial }) {
             <div className="mt-6 pt-5 border-t border-[#f0f0f0] flex items-center gap-4 text-sm">
               <button onClick={toggleLike}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-md transition-all ${liked ? 'text-[#c23531] bg-[#fafafa] border border-[#f0f0f0]' : 'text-[#aaa] border border-[#f0f0f0] hover:text-[#c23531] hover:border-[#e0e0e0]'}`}>
-                {liked ? <Heart size={16} className="fill-current inline-block align-text-bottom" /> : <Heart size={16} className="inline-block align-text-bottom" />} <span>{liked ? "已赞" : "点赞"} {likeCount > 0 ? likeCount : ""}</span>
+                {liked ? <Heart size={16} className="fill-current inline-block align-text-bottom" /> : <Heart size={16} className="inline-block align-text-bottom" />} <span>{liked ? (en ? "Liked" : "已赞") : (en ? "Like" : "点赞")} {likeCount > 0 ? likeCount : ""}</span>
               </button>
-              <BookmarkButton threadId={thread.id} />
+              <BookmarkButton threadId={thread.id} en={en} />
               <ShareButton title={thread.title} />
-              <span className="stat"><MessageCircle size={14} className="inline-block align-text-bottom" /> {replies.length} 回复</span>
+              <span className="stat"><MessageCircle size={14} className="inline-block align-text-bottom" /> {replies.length} {en ? (replies.length === 1 ? 'reply' : 'replies') : '回复'}</span>
               <span className="stat"><Eye size={14} className="inline-block align-text-bottom" /> {viewCount} {en ? 'views' : '浏览'}</span>
             </div>
           </>
@@ -315,7 +318,7 @@ export default function ThreadDetail({ initial }) {
               ) : replies.map((r, i) => (
                 <div key={r.id} className={`card p-4 sm:p-5 anim-scale ${i > 0 ? `anim-delay-${Math.min(i, 3)}` : ''}`}>
                   {r.is_deleted ? (
-                    <p className="text-[#ddd] italic text-sm">[该回复已被删除]</p>
+                    <p className="text-[#ddd] italic text-sm">{en ? '[This reply was deleted]' : '[该回复已被删除]'}</p>
                   ) : (
                     <>
                       <div className="flex items-center gap-2 text-sm text-[#aaa] mb-2">
@@ -343,7 +346,7 @@ export default function ThreadDetail({ initial }) {
           {user ? (
             <form onSubmit={handleReply} className="mt-6 card p-5 anim-up">
               <textarea value={replyContent} onChange={e => setReplyContent(e.target.value)}
-                className="input min-h-[100px] resize-none" placeholder="写下你的回复..." />
+                className="input min-h-[100px] resize-none" placeholder={en ? 'Write your reply...' : '写下你的回复...'} />
               {error && <p className="text-[#c23531] text-xs mt-1">{error}</p>}
               <div className="flex items-center justify-between mt-3">
                 <span className="text-xs text-[#ccc]">以文会友，友善交流</span>
